@@ -1,0 +1,2459 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hán Lạc (汉乐) v2.0 — Tự học tiếng Trung từ 0 đến rành mạch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #FAF5EC;
+      --bg-gradient: radial-gradient(circle at 12% 10%, rgba(214,69,58,0.09), transparent 40%), radial-gradient(circle at 88% 85%, rgba(27,138,107,0.10), transparent 45%), linear-gradient(135deg, #FAF5EC 0%, #F2E8D8 100%);
+      --card-bg: rgba(255, 255, 255, 0.86);
+      --card-solid: #FFFFFF;
+      --card-opacity: 0.86;
+      --border: rgba(120, 96, 72, 0.16);
+      --text: #1E242B;
+      --muted: #5C646D;
+      --primary: #C83E33;
+      --primary-hover: #A93026;
+      --accent: #1B8A6B;
+      --accent-soft: rgba(27,138,107,0.12);
+      --gold: #C88A1E;
+      --shadow: 0 12px 32px -10px rgba(30, 36, 43, 0.14);
+      --radius: 18px;
+      --wp-blur: 0px;
+      --wp-bright: 1;
+      --wp-overlay: rgba(250, 245, 236, 0.25);
+    }
+
+    body.dark-ui {
+      --bg-base: #11151B;
+      --card-bg: rgba(24, 30, 38, 0.84);
+      --card-solid: #1B222C;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #F2F4F7;
+      --muted: #B0B8C4;
+      --primary: #E05A4F;
+      --primary-hover: #EF6C61;
+      --accent: #2CC49A;
+      --accent-soft: rgba(44,196,154,0.16);
+      --gold: #F0B443;
+      --shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; min-height: 100%; }
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg-base);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Fixed Wallpaper & Overlay Layers */
+    #wallpaper-layer {
+      position: fixed;
+      inset: -24px;
+      z-index: -3;
+      background-image: var(--bg-gradient);
+      background-size: cover;
+      background-position: center;
+      filter: blur(var(--wp-blur)) brightness(var(--wp-bright));
+      transition: filter 0.25s ease, background-image 0.35s ease;
+    }
+    #wallpaper-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: var(--wp-overlay);
+      transition: background 0.25s ease;
+      pointer-events: none;
+    }
+
+    .zh { font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+    body.hide-pinyin .t-pinyin { display: none !important; }
+    body.hide-hanviet .t-hanviet { display: none !important; }
+
+    /* Glass Surface */
+    .glass {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* Layout Shell */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 10px 16px;
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .brand-logo {
+      width: 40px; height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--primary), #E06D44);
+      color: #fff;
+      font-size: 21px; font-weight: 700;
+      display: grid; place-items: center;
+      box-shadow: 0 6px 16px -4px rgba(200,62,51,0.45);
+    }
+    .brand-title { font-weight: 800; font-size: 16px; line-height: 1.15; }
+    .brand-sub { font-size: 11px; color: var(--muted); font-weight: 600; }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Save Badge */
+    .save-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(27,138,107,0.22);
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
+    }
+    .save-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .save-badge.flash {
+      transform: scale(1.05);
+      box-shadow: 0 0 0 4px rgba(27,138,107,0.22);
+    }
+
+    /* Pills & Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text);
+      font: inherit; font-size: 13px; font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--primary); }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--primary); color: #fff; border-color: transparent;
+      box-shadow: 0 6px 16px -6px rgba(200,62,51,0.55);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-accent {
+      background: var(--accent); color: #fff; border-color: transparent;
+    }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 10px; }
+    .btn-pill { border-radius: 999px; }
+
+    /* Nav Bar */
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 12px auto 0;
+      padding: 0 16px;
+    }
+    .nav-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 6px;
+      scrollbar-width: none;
+    }
+    .nav-bar::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      flex: 0 0 auto;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font: inherit; font-size: 13px; font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .nav-btn:hover { color: var(--text); background: rgba(128,128,128,0.08); }
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 14px -5px rgba(200,62,51,0.45);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 16px 110px;
+    }
+    .view { display: none; animation: fadeIn 0.25s ease both; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .grid { display: grid; gap: 14px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 900px) { .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 620px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+    .card { padding: 18px; }
+    .section-title { font-size: 19px; font-weight: 800; margin: 0 0 4px; }
+    .section-sub { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+
+    /* Resume Hero Card */
+    .resume-card {
+      background: linear-gradient(125deg, rgba(200,62,51,0.13), rgba(27,138,107,0.12));
+      border: 1px solid rgba(200,62,51,0.28);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .resume-tag {
+      display: inline-block;
+      font-size: 11px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.04em;
+      padding: 3px 9px; border-radius: 999px;
+      background: var(--primary); color: #fff;
+      margin-bottom: 6px;
+    }
+
+    /* Return Banner */
+    .return-banner {
+      display: none;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(27,138,107,0.3);
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .return-banner.show { display: flex; }
+
+    /* Stat Card */
+    .stat-card { padding: 14px 16px; }
+    .stat-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .stat-value { font-size: 24px; font-weight: 800; margin-top: 2px; }
+    .progress-track {
+      height: 8px; border-radius: 999px;
+      background: rgba(128,128,128,0.18);
+      overflow: hidden; margin-top: 6px;
+    }
+    .progress-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold), var(--primary));
+      transition: width 0.3s ease;
+    }
+
+    /* Badges & Tags */
+    .chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 700;
+      border: 1px solid var(--border);
+      background: rgba(128,128,128,0.08);
+    }
+    .chip-accent { background: var(--accent-soft); color: var(--accent); border-color: rgba(27,138,107,0.25); }
+    .chip-primary { background: rgba(200,62,51,0.12); color: var(--primary); border-color: rgba(200,62,51,0.25); }
+    .chip-gold { background: rgba(200,138,30,0.14); color: var(--gold); border-color: rgba(200,138,30,0.25); }
+
+    /* Flashcard 3D */
+    .fc-scene { perspective: 1200px; max-width: 560px; margin: 0 auto; }
+    .fc-card {
+      position: relative; width: 100%; min-height: 310px;
+      transition: transform 0.55s cubic-bezier(0.22,1,0.36,1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .fc-card.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute; inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      text-align: center;
+    }
+    .fc-back { transform: rotateY(180deg); }
+
+    /* Mizige Canvas */
+    .mizige-box {
+      width: 280px; height: 280px;
+      position: relative;
+      border-radius: 18px;
+      border: 2px solid rgba(200,62,51,0.35);
+      background-color: #FFFDF8;
+      background-image:
+        linear-gradient(to right, transparent 49.5%, rgba(200,62,51,0.22) 49.5%, rgba(200,62,51,0.22) 50.5%, transparent 50.5%),
+        linear-gradient(to bottom, transparent 49.5%, rgba(200,62,51,0.22) 49.5%, rgba(200,62,51,0.22) 50.5%, transparent 50.5%),
+        linear-gradient(45deg, transparent 49.5%, rgba(200,62,51,0.13) 49.5%, rgba(200,62,51,0.13) 50.5%, transparent 50.5%),
+        linear-gradient(-45deg, transparent 49.5%, rgba(200,62,51,0.13) 49.5%, rgba(200,62,51,0.13) 50.5%, transparent 50.5%);
+      overflow: hidden;
+      margin: 0 auto;
+    }
+    .mizige-ghost {
+      position: absolute; inset: 0;
+      display: grid; place-items: center;
+      font-size: 205px; line-height: 1;
+      color: rgba(200,62,51,0.16);
+      pointer-events: none; user-select: none;
+    }
+    #write-canvas { position: relative; z-index: 2; touch-action: none; cursor: crosshair; }
+
+    /* Falling Hanzi Game */
+    .falling-arena {
+      position: relative; height: 300px;
+      border-radius: 16px;
+      border: 2px dashed var(--border);
+      background: rgba(128,128,128,0.06);
+      overflow: hidden;
+    }
+    .falling-token {
+      position: absolute; left: 50%; transform: translateX(-50%);
+      padding: 10px 20px; border-radius: 16px;
+      background: var(--card-solid);
+      border: 2px solid var(--primary);
+      font-size: 36px; font-weight: 700;
+      box-shadow: var(--shadow);
+      will-change: top;
+    }
+
+    /* Reading word token */
+    .r-line { padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); background: rgba(128,128,128,0.04); margin-bottom: 10px; transition: all 0.2s ease; }
+    .r-line.reading-now { border-color: var(--primary); background: rgba(200,62,51,0.09); box-shadow: 0 0 0 3px rgba(200,62,51,0.12); }
+    .r-token {
+      display: inline-flex; flex-direction: column; align-items: center;
+      padding: 2px 5px; margin: 2px 1px; border-radius: 8px;
+      cursor: pointer; transition: background 0.14s ease;
+    }
+    .r-token:hover { background: rgba(200,62,51,0.14); }
+    .r-token .t-pinyin { font-size: 10px; color: var(--accent); font-weight: 700; line-height: 1; }
+    .r-token .zh { font-size: 21px; font-weight: 600; }
+
+    /* Form Controls */
+    .input, .select {
+      padding: 8px 12px; border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-solid);
+      color: var(--text);
+      font: inherit; font-size: 13px;
+      outline: none;
+    }
+    .input:focus, .select:focus { border-color: var(--primary); }
+    .slider-row { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+    .slider-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+
+    /* Studio Drawer */
+    .drawer-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(0,0,0,0.42);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer-panel {
+      width: min(410px, 100%);
+      height: 100%;
+      background: var(--card-solid);
+      color: var(--text);
+      border-left: 1px solid var(--border);
+      padding: 18px;
+      overflow-y: auto;
+      display: flex; flex-direction: column; gap: 14px;
+      box-shadow: -12px 0 40px rgba(0,0,0,0.22);
+      animation: slideLeft 0.24s ease;
+    }
+    @keyframes slideLeft { from { transform: translateX(100%); } to { transform: translateX(0); } }
+    .drop-zone {
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      font-size: 12px; color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .drop-zone.drag { border-color: var(--primary); background: rgba(200,62,51,0.08); color: var(--primary); }
+    .theme-swatch {
+      height: 54px; border-radius: 12px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      display: flex; align-items: flex-end; padding: 6px;
+      font-size: 11px; font-weight: 800; color: #fff;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.65);
+    }
+    .theme-swatch.active { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(200,62,51,0.25); }
+
+    /* Mini Music Player */
+    .mini-player {
+      position: fixed;
+      left: 50%; transform: translateX(-50%);
+      bottom: 12px;
+      z-index: 45;
+      width: min(740px, calc(100% - 24px));
+      padding: 8px 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px;
+      border-radius: 999px;
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 30px -6px rgba(0,0,0,0.22);
+    }
+    .mini-player.collapsed {
+      width: 52px; height: 52px; padding: 0;
+      left: auto; right: 16px; transform: none;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .mini-player.collapsed .mp-expand-only { display: none; }
+    .mp-fab-icon { display: none; font-size: 22px; }
+    .mini-player.collapsed .mp-fab-icon { display: block; }
+    .mp-title { font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
+    .mp-sub { font-size: 10px; color: var(--muted); }
+
+    /* Popup Dictionary & Modal & Toast */
+    .dict-popup {
+      position: fixed; right: 16px; bottom: 76px; z-index: 55;
+      width: min(320px, calc(100% - 32px));
+      padding: 16px; display: none;
+    }
+    .dict-popup.open { display: block; animation: fadeIn 0.2s ease; }
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 70;
+      background: rgba(0,0,0,0.48);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { width: min(480px, 100%); max-height: 88vh; overflow-y: auto; padding: 22px; background: var(--card-solid); }
+    #toast-wrap {
+      position: fixed; top: 72px; right: 16px; z-index: 80;
+      display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+    }
+    .toast {
+      padding: 10px 14px; border-radius: 12px;
+      background: #1E242B; color: #fff;
+      font-size: 13px; font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      animation: fadeIn 0.2s ease;
+    }
+    .toast.ok { background: var(--accent); }
+    .toast.warn { background: var(--primary); }
+  </style>
+</head>
+<body>
+  <div id="wallpaper-layer"></div>
+  <div id="wallpaper-overlay"></div>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" data-action="goto-home">
+        <div class="brand-logo zh">乐</div>
+        <div>
+          <div class="brand-title">Hán Lạc <span class="zh" style="color:var(--primary)">汉乐</span> <span class="chip chip-primary" style="padding:1px 6px;font-size:10px">v2.0</span></div>
+          <div class="brand-sub">Chuẩn HSK 3.0 · Tự lưu thông minh</div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="save-badge" id="save-badge" title="Hệ thống tự động ghi nhớ vị trí học và sao lưu">
+          <span class="save-dot"></span>
+          <span id="save-badge-text">Đã tự lưu</span>
+        </div>
+        <div class="chip chip-gold" id="hdr-xp">⭐ 0 XP</div>
+        <div class="chip chip-primary" id="hdr-streak">🔥 1 ngày</div>
+        <button class="btn btn-primary btn-sm" id="open-studio-btn">🎨 Tùy chỉnh nền & nhạc</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION (7 TABS) -->
+  <div class="nav-wrap">
+    <nav class="nav-bar glass" id="main-nav">
+      <button class="nav-btn active" data-tab="home">🗺️ Lộ trình</button>
+      <button class="nav-btn" data-tab="pinyin">🎵 Pinyin & Thanh điệu</button>
+      <button class="nav-btn" data-tab="vocab">🃏 Từ vựng & SRS</button>
+      <button class="nav-btn" data-tab="write">🖌️ Tập viết</button>
+      <button class="nav-btn" data-tab="games">🎮 Trò chơi</button>
+      <button class="nav-btn" data-tab="reading">📖 Đọc hiểu & Lóng</button>
+      <button class="nav-btn" data-tab="progress">💾 Tiến độ & Sao lưu</button>
+    </nav>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- TAB 1: HOME / ROADMAP -->
+    <section id="view-home" class="view active">
+      <div class="return-banner" id="return-banner">
+        <div>👋 Chào mừng quay lại! Lần trước bạn dừng ở: <strong id="return-banner-text"></strong></div>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-accent btn-sm" id="return-resume-btn">Tiếp tục ngay</button>
+          <button class="btn btn-sm" id="return-dismiss-btn">Ẩn</button>
+        </div>
+      </div>
+
+      <!-- Smart Auto-Resume Card -->
+      <div class="glass resume-card" style="margin-bottom:16px">
+        <div style="flex:1;min-width:240px">
+          <span class="resume-tag">📍 Tiếp tục chỗ đang học</span>
+          <h2 style="margin:2px 0 4px;font-size:21px;font-weight:800" id="resume-title">Sẵn sàng bắt đầu hành trình!</h2>
+          <div style="font-size:13px;color:var(--muted)" id="resume-detail">Hệ thống sẽ tự động ghi nhớ chính xác tab, thẻ Flashcard, chữ đang viết và câu đang đọc.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-primary" id="resume-go-btn">🚀 Tiếp tục ngay</button>
+          <button class="btn" id="open-placement-btn">🧭 Kiểm tra đầu vào (5 câu)</button>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="grid grid-4" style="margin-bottom:18px">
+        <div class="glass stat-card">
+          <div class="stat-label">Mục tiêu hôm nay (50 XP)</div>
+          <div class="stat-value" id="home-daily-xp">0/50</div>
+          <div class="progress-track"><div class="progress-fill" id="home-daily-bar" style="width:0%"></div></div>
+        </div>
+        <div class="glass stat-card">
+          <div class="stat-label">Từ vựng đã thuộc</div>
+          <div class="stat-value" style="color:var(--accent)" id="home-mastered">0/48</div>
+          <div style="font-size:11px;color:var(--muted)">Theo thuật toán lặp lại SRS</div>
+        </div>
+        <div class="glass stat-card">
+          <div class="stat-label">Từ hay sai cần ôn</div>
+          <div class="stat-value" style="color:var(--primary)" id="home-mistakes">0</div>
+          <div style="font-size:11px;color:var(--muted)">Tự gom từ Flashcard & Game</div>
+        </div>
+        <div class="glass stat-card">
+          <div class="stat-label">Huy hiệu đạt được</div>
+          <div class="stat-value" style="color:var(--gold)" id="home-badges">0/6</div>
+          <div style="font-size:11px;color:var(--muted)">Bản sao lưu: <span id="home-snap-count">0</span>/5</div>
+        </div>
+      </div>
+
+      <!-- HSK 3.0 Roadmap -->
+      <div class="glass card">
+        <h2 class="section-title">Lộ trình HSK 3.0 (9 cấp / 3 giai đoạn)</h2>
+        <p class="section-sub">Tách rõ chữ <strong>Nhận diện</strong> và <strong>Viết tay</strong> để người mới học từ số 0 không bị ngợp.</p>
+        <div class="grid grid-2" id="roadmap-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PINYIN & TONES -->
+    <section id="view-pinyin" class="view">
+      <div class="glass card" style="margin-bottom:14px">
+        <h2 class="section-title">🎵 Pinyin & 4 Thanh điệu cốt lõi</h2>
+        <p class="section-sub">Chạm vào bất kỳ âm nào để nghe phát âm chuẩn và đường cao độ.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap" id="pinyin-subnav">
+          <button class="btn btn-primary btn-sm" data-psub="initials">21 Thanh mẫu</button>
+          <button class="btn btn-sm" data-psub="finals">Vận mẫu</button>
+          <button class="btn btn-sm" data-psub="tones">4 Thanh điệu + Thanh nhẹ</button>
+          <button class="btn btn-sm" data-psub="sandhi">Quy tắc biến điệu</button>
+        </div>
+      </div>
+      <div id="pinyin-body"></div>
+    </section>
+
+    <!-- TAB 3: VOCAB & FLASHCARD SRS -->
+    <section id="view-vocab" class="view">
+      <div class="glass card" style="margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <div>
+            <h2 class="section-title">🃏 Từ vựng & Flashcard SRS (48 từ HSK 1–2)</h2>
+            <p class="section-sub" style="margin:0">Hệ thống tự nhớ vị trí thẻ bạn đang ôn và lịch lặp lại ngắt quãng.</p>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn btn-sm btn-accent" id="tgl-pinyin">Pinyin: Bật</button>
+            <button class="btn btn-sm btn-accent" id="tgl-hv">Hán–Việt: Bật</button>
+            <button class="btn btn-sm" id="tgl-script">Giản thể</button>
+            <button class="btn btn-sm" id="tgl-speed">🔊 1.0x</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flashcard Stage -->
+      <div class="glass card" style="margin-bottom:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <select class="select" id="fc-filter">
+              <option value="all">Tất cả (48 từ)</option>
+              <option value="hsk1">HSK 1</option>
+              <option value="hsk2">HSK 2</option>
+              <option value="due">Cần ôn hôm nay (SRS)</option>
+              <option value="mistakes">Từ hay sai</option>
+              <option value="saved">Đã lưu từ bài đọc</option>
+            </select>
+            <span class="chip chip-primary" id="fc-counter">Thẻ 1/48</span>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-sm" id="fc-prev">← Trước</button>
+            <button class="btn btn-sm" id="fc-next">Sau →</button>
+          </div>
+        </div>
+
+        <div class="fc-scene">
+          <div class="fc-card glass" id="fc-card">
+            <div class="fc-face" id="fc-front"></div>
+            <div class="fc-face fc-back" id="fc-back"></div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:560px;margin:14px auto 0" id="fc-rate-bar">
+          <button class="btn" data-rate="1" style="border-color:#E05A4F;color:var(--primary);flex-direction:column;gap:2px">Quên<span style="font-size:10px;opacity:.7">1 phút</span></button>
+          <button class="btn" data-rate="2" style="border-color:#C88A1E;color:var(--gold);flex-direction:column;gap:2px">Khó<span style="font-size:10px;opacity:.7">10 phút</span></button>
+          <button class="btn" data-rate="3" style="border-color:#1B8A6B;color:var(--accent);flex-direction:column;gap:2px">Tốt<span style="font-size:10px;opacity:.7">1 ngày</span></button>
+          <button class="btn" data-rate="4" style="border-color:#3B82F6;color:#2563EB;flex-direction:column;gap:2px">Dễ<span style="font-size:10px;opacity:.7">4 ngày</span></button>
+        </div>
+      </div>
+
+      <!-- Notebook -->
+      <div class="glass card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+          <h3 style="margin:0;font-size:16px;font-weight:800">📒 Sổ tay từ vựng</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <input class="input" id="nb-search" type="text" placeholder="Tìm chữ, Pinyin, nghĩa..." />
+            <select class="select" id="nb-filter">
+              <option value="all">Tất cả</option>
+              <option value="hsk1">HSK 1</option>
+              <option value="hsk2">HSK 2</option>
+              <option value="mastered">Đã thuộc</option>
+              <option value="learning">Đang học</option>
+              <option value="mistakes">Hay sai</option>
+              <option value="saved">Đã lưu</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-3" id="nb-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: WRITING -->
+    <section id="view-write" class="view">
+      <div class="grid grid-2">
+        <div class="glass card">
+          <h2 class="section-title">🖌️ Chọn chữ tập viết</h2>
+          <p class="section-sub">Tự động lưu chữ bạn đang luyện gần nhất.</p>
+          <div style="display:flex;gap:8px;margin-bottom:12px">
+            <input class="input" id="write-custom-input" maxlength="1" placeholder="Nhập 1 chữ Hán (VD: 爱)" style="flex:1" />
+            <button class="btn btn-accent" id="write-custom-btn">Chọn</button>
+          </div>
+          <div id="write-char-grid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-height:300px;overflow-y:auto"></div>
+        </div>
+
+        <div class="glass card" style="text-align:center">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px">
+            <div style="text-align:left">
+              <span class="zh" id="w-info-char" style="font-size:32px;font-weight:800;color:var(--primary)">好</span>
+              <span class="t-pinyin" id="w-info-py" style="font-weight:700;color:var(--accent);margin-left:6px">hǎo</span>
+              <div style="font-size:12px;color:var(--muted)" id="w-info-vi">tốt, khỏe</div>
+            </div>
+            <button class="btn btn-sm" id="w-speak-btn">🔊 Nghe</button>
+          </div>
+
+          <div style="display:flex;gap:6px;justify-content:center;margin-bottom:12px;flex-wrap:wrap">
+            <button class="btn btn-sm btn-primary" data-wmode="canvas">Bảng vẽ tự do (Canvas)</button>
+            <button class="btn btn-sm" data-wmode="hanzi">Hướng dẫn nét (Hanzi Writer)</button>
+          </div>
+
+          <div id="w-canvas-wrap">
+            <div class="mizige-box">
+              <div class="mizige-ghost zh" id="w-ghost">好</div>
+              <canvas id="write-canvas" width="280" height="280"></canvas>
+            </div>
+            <div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:12px">
+              <input type="color" id="w-color" value="#1E242B" title="Màu bút" style="width:32px;height:30px;border:none;border-radius:8px;cursor:pointer" />
+              <input type="range" id="w-size" min="4" max="20" value="10" style="width:80px" />
+              <button class="btn btn-sm" id="w-toggle-ghost">Ẩn mẫu mờ</button>
+              <button class="btn btn-sm" id="w-undo">↩ Hoàn tác</button>
+              <button class="btn btn-sm" id="w-clear">🗑 Xóa</button>
+            </div>
+          </div>
+
+          <div id="w-hanzi-wrap" style="display:none">
+            <div class="mizige-box" id="hanzi-target" style="display:grid;place-items:center"></div>
+            <div style="font-size:12px;color:var(--muted);margin:8px 0" id="hanzi-status">Nhấn "Mô phỏng nét" hoặc "Quiz tô nét".</div>
+            <div style="display:flex;gap:8px;justify-content:center">
+              <button class="btn btn-sm btn-accent" id="hz-animate">▶ Mô phỏng nét</button>
+              <button class="btn btn-sm btn-primary" id="hz-quiz">✍️ Quiz tô nét</button>
+            </div>
+          </div>
+
+          <div style="margin-top:14px">
+            <button class="btn btn-accent" id="w-mark-done">✅ Đánh dấu đã luyện (+10 XP)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: MINI-GAMES -->
+    <section id="view-games" class="view">
+      <div class="glass card" style="margin-bottom:14px">
+        <h2 class="section-title">🎮 4 Mini-Game phản xạ tiếng Trung</h2>
+        <p class="section-sub">Câu trả lời sai tự động lưu vào danh sách Từ hay sai để bạn ôn lại.</p>
+        <div class="grid grid-4" id="game-selector">
+          <button class="btn btn-primary" data-game="tone">🎵 Bắt thanh điệu</button>
+          <button class="btn" data-game="falling">☄️ Chữ rơi / Pinyin</button>
+          <button class="btn" data-game="radical">🧩 Ghép bộ thủ</button>
+          <button class="btn" data-game="sentence">🧱 Xếp câu</button>
+        </div>
+      </div>
+      <div class="glass card" id="game-stage" style="min-height:330px"></div>
+    </section>
+
+    <!-- TAB 6: READING & SLANG -->
+    <section id="view-reading" class="view">
+      <div class="glass card" style="margin-bottom:14px">
+        <h2 class="section-title">📖 Đọc hiểu & Tiếng lóng mạng</h2>
+        <p class="section-sub">Chạm vào <strong>từng từ chữ Hán</strong> để mở Popup Từ điển nhanh và lưu vào Sổ tay.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap" id="story-tabs"></div>
+      </div>
+
+      <div class="glass card" id="story-body" style="margin-bottom:16px"></div>
+
+      <div class="glass card">
+        <h3 style="margin:0 0 10px;font-size:16px;font-weight:800">🔥 Thành ngữ & Tiếng lóng mạng thú vị</h3>
+        <div class="grid grid-3" id="slang-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 7: PROGRESS & AUTO-BACKUP -->
+    <section id="view-progress" class="view">
+      <div class="grid grid-4" style="margin-bottom:16px">
+        <div class="glass stat-card"><div class="stat-label">Tổng XP</div><div class="stat-value" id="pg-xp">0</div></div>
+        <div class="glass stat-card"><div class="stat-label">Chuỗi ngày học</div><div class="stat-value" style="color:var(--primary)" id="pg-streak">1 ngày</div></div>
+        <div class="glass stat-card"><div class="stat-label">Từ đã thuộc</div><div class="stat-value" style="color:var(--accent)" id="pg-mastered">0/48</div></div>
+        <div class="glass stat-card"><div class="stat-label">Kỷ lục Chữ rơi</div><div class="stat-value" style="color:var(--gold)" id="pg-best">0</div></div>
+      </div>
+
+      <div class="grid grid-2" style="margin-bottom:16px">
+        <div class="glass card">
+          <h3 style="margin:0 0 10px;font-size:16px;font-weight:800">💾 Bản sao lưu tự động (Snapshots — tối đa 5)</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+            <button class="btn btn-sm btn-accent" id="btn-manual-snap">+ Tạo bản lưu ngay</button>
+            <button class="btn btn-sm" id="btn-export-json">⬇ Xuất .json</button>
+            <label class="btn btn-sm" style="cursor:pointer">⬆ Nhập .json<input type="file" id="input-import-json" accept=".json" style="display:none" /></label>
+            <button class="btn btn-sm" id="btn-reset-all" style="color:var(--primary);border-color:rgba(200,62,51,0.35)">🗑 Đặt lại</button>
+          </div>
+          <div id="snapshots-list" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+
+        <div class="glass card">
+          <h3 style="margin:0 0 10px;font-size:16px;font-weight:800">🕒 Nhật ký phiên học gần đây</h3>
+          <div id="activity-log" style="display:flex;flex-direction:column;gap:7px"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="glass card">
+          <h3 style="margin:0 0 10px;font-size:16px;font-weight:800">🏅 Huy hiệu cột mốc</h3>
+          <div class="grid grid-3" id="badges-grid"></div>
+        </div>
+        <div class="glass card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <h3 style="margin:0;font-size:16px;font-weight:800">⚠️ Từ hay sai cần ôn</h3>
+            <button class="btn btn-sm btn-primary" id="pg-review-mistakes">Ôn Flashcard ngay</button>
+          </div>
+          <div id="mistakes-list" style="display:flex;flex-direction:column;gap:7px;max-height:240px;overflow-y:auto"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- STUDIO DRAWER (WALLPAPER & CHILL MUSIC) -->
+  <div class="drawer-backdrop" id="studio-drawer">
+    <div class="drawer-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0;font-size:18px;font-weight:800">🎨 Studio Nền & Nhạc</h3>
+        <button class="btn btn-sm" id="close-studio-btn">✕ Đóng</button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" id="studio-tabs">
+        <button class="btn btn-primary btn-sm" data-stab="wallpaper">🖼️ Hình nền & Giao diện</button>
+        <button class="btn btn-sm" data-stab="music">🎧 Nhạc học chill</button>
+      </div>
+
+      <!-- Drawer Tab: Wallpaper -->
+      <div id="studio-wallpaper">
+        <div style="font-size:12px;font-weight:800;margin-bottom:8px">6 Chủ đề hình nền cài sẵn</div>
+        <div class="grid grid-2" style="gap:8px;margin-bottom:14px" id="preset-themes"></div>
+
+        <div style="font-size:12px;font-weight:800;margin-bottom:6px">Tải ảnh cá nhân làm hình nền</div>
+        <label class="drop-zone" id="wp-drop-zone" style="display:block;margin-bottom:10px">
+          <div>📷 Nhấn chọn ảnh hoặc <strong>kéo thả ảnh vào đây</strong></div>
+          <div style="font-size:11px;margin-top:3px">Lưu bền vững bằng IndexedDB (F5 không mất)</div>
+          <input type="file" id="wp-file-input" accept="image/*" style="display:none" />
+        </label>
+        <div style="display:flex;gap:6px;margin-bottom:14px">
+          <input class="input" id="wp-url-input" placeholder="Hoặc dán URL ảnh nền..." style="flex:1" />
+          <button class="btn btn-sm btn-accent" id="wp-url-apply">Áp dụng</button>
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-head"><span>Độ mờ nền (Blur)</span><span id="val-blur">0px</span></div>
+          <input type="range" id="sl-blur" min="0" max="20" value="0" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span>Độ tối lớp phủ (Overlay)</span><span id="val-overlay">20%</span></div>
+          <input type="range" id="sl-overlay" min="0" max="85" value="20" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span>Độ sáng hình nền</span><span id="val-bright">100%</span></div>
+          <input type="range" id="sl-bright" min="50" max="130" value="100" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span>Độ trong suốt thẻ kính mờ</span><span id="val-card-op">86%</span></div>
+          <input type="range" id="sl-card-op" min="55" max="98" value="86" />
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button class="btn btn-sm" id="btn-toggle-dark" style="flex:1">🌙 Chế độ chữ Sáng / Tối</button>
+          <button class="btn btn-sm" id="btn-reset-wp">Đặt lại nền</button>
+        </div>
+      </div>
+
+      <!-- Drawer Tab: Music -->
+      <div id="studio-music" style="display:none">
+        <div style="display:flex;gap:8px;justify-content:center;align-items:center;margin-bottom:12px">
+          <button class="btn btn-sm" id="st-prev">⏮</button>
+          <button class="btn btn-primary" id="st-play" style="min-width:120px">▶ Phát nhạc</button>
+          <button class="btn btn-sm" id="st-next">⏭</button>
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-head"><span>Âm lượng nhạc chính (mặc định nhẹ)</span><span id="val-mvol">18%</span></div>
+          <input type="range" id="sl-mvol" min="0" max="100" value="18" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span>🌧️ Tiếng mưa nhỏ</span><span id="val-rain">0%</span></div>
+          <input type="range" id="sl-rain" min="0" max="100" value="0" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span>💿 Tiếng vinyl / suối nhẹ</span><span id="val-vinyl">0%</span></div>
+          <input type="range" id="sl-vinyl" min="0" max="100" value="0" />
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0;font-size:12px;font-weight:700">
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer">
+            <input type="checkbox" id="chk-duck" checked /> Tự nhỏ nhạc khi phát âm tiếng Trung
+          </label>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+          <select class="select" id="sel-loop" style="flex:1">
+            <option value="all">Lặp danh sách</option>
+            <option value="one">Lặp 1 bài</option>
+            <option value="shuffle">Ngẫu nhiên</option>
+          </select>
+          <select class="select" id="sel-timer" style="flex:1">
+            <option value="0">Hẹn giờ: Tắt</option>
+            <option value="15">Tắt sau 15 phút</option>
+            <option value="25">Tắt sau 25 phút</option>
+            <option value="45">Tắt sau 45 phút</option>
+          </select>
+        </div>
+        <div id="timer-status" style="font-size:12px;color:var(--accent);font-weight:700;margin-bottom:10px"></div>
+
+        <div style="font-size:12px;font-weight:800;margin-bottom:6px">Danh sách phát (4 bản Chill có sẵn + MP3 cá nhân)</div>
+        <div id="playlist-wrap" style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px"></div>
+
+        <label class="btn btn-accent btn-sm" style="width:100%;cursor:pointer">
+          + Thêm nhạc MP3 / WAV / OGG của bạn
+          <input type="file" id="audio-file-input" accept="audio/*" multiple style="display:none" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- MINI MUSIC PLAYER -->
+  <div class="mini-player" id="mini-player">
+    <span class="mp-fab-icon" id="mp-fab-icon" title="Mở trình phát nhạc">🎧</span>
+    <div class="mp-expand-only" style="display:flex;align-items:center;gap:8px;min-width:0;flex:1">
+      <button class="btn btn-sm btn-pill" id="mp-prev" title="Bài trước">⏮</button>
+      <button class="btn btn-primary btn-sm btn-pill" id="mp-play" title="Phát / Tạm dừng">▶</button>
+      <button class="btn btn-sm btn-pill" id="mp-next" title="Bài sau">⏭</button>
+      <div style="min-width:0">
+        <div class="mp-title" id="mp-title">Lo-Fi Đêm Học</div>
+        <div class="mp-sub" id="mp-sub">Web Audio Chill · Nhấn Phát để nghe</div>
+      </div>
+    </div>
+    <div class="mp-expand-only" style="display:flex;align-items:center;gap:8px">
+      <input type="range" id="mp-vol" min="0" max="100" value="18" style="width:74px" title="Âm lượng" />
+      <span id="mp-timer-pill" class="chip chip-accent" style="display:none"></span>
+      <button class="btn btn-sm btn-pill" id="mp-open-studio" title="Mở cài đặt nhạc">⚙️</button>
+      <button class="btn btn-sm btn-pill" id="mp-collapse" title="Thu gọn">–</button>
+    </div>
+  </div>
+
+  <!-- POPUP DICTIONARY -->
+  <div class="glass dict-popup" id="dict-popup"></div>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="glass modal-box" id="modal-box"></div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast-wrap"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ==================== 1. DỮ LIỆU HỌC TẬP ==================== */
+      const ROADMAP = [
+        { stage: 'Giai đoạn 0', title: 'Nhập môn Pinyin & Thanh điệu', cefr: 'Trước A1', vocab: '0 từ', chars: '8 quy tắc bút thuận & bộ thủ', goal: 'Đọc chuẩn 21 thanh mẫu, vận mẫu, 4 thanh điệu + thanh nhẹ và biến điệu 一, 不.', tab: 'pinyin' },
+        { stage: 'HSK 1', title: 'Sơ cấp 1 — Sinh hoạt hàng ngày', cefr: 'A1', vocab: '~300 từ', chars: '300 nhận diện / 100 viết tay (chung HSK 2)', goal: 'Chào hỏi, giới thiệu bản thân, gọi trà sữa, hỏi giờ, mua sắm cơ bản.', tab: 'vocab' },
+        { stage: 'HSK 2', title: 'Sơ cấp 2 — Giao tiếp quen thuộc', cefr: 'A2', vocab: '~500 từ', chars: '600 nhận diện / 100 viết tay (gộp HSK 1–2)', goal: 'Nói về thói quen, sở thích, hỏi đường đi tàu điện và tình huống đơn giản.', tab: 'reading' },
+        { stage: 'HSK 3', title: 'Sơ cấp 3 — Độc lập tình huống', cefr: 'B1', vocab: '~1.000 từ', chars: '900 nhận diện / 250 viết tay', goal: 'Xử lý việc thường nhật; từ HSK 3 bắt buộc luyện Nói đi kèm bài viết.', tab: null },
+        { stage: 'HSK 4', title: 'Trung cấp 4 — Giao tiếp trôi chảy', cefr: 'B1–B2', vocab: '~2.000 từ', chars: '1.200 nhận diện / 400 viết tay', goal: 'Miêu tả tranh, kể lại đoạn nghe và viết đoạn văn ngắn mạch lạc.', tab: null },
+        { stage: 'HSK 5', title: 'Trung cấp 5 — Đọc báo & quan điểm', cefr: 'B2', vocab: '~3.600 từ', chars: '1.500 nhận diện / 550 viết tay', goal: 'Đọc hiểu bài báo, bày tỏ quan điểm tự nhiên khi giao tiếp.', tab: null },
+        { stage: 'HSK 6', title: 'Trung cấp 6 — Viết luận & tóm tắt', cefr: 'B2–C1', vocab: '~5.400 từ', chars: '1.800 nhận diện / 700 viết tay', goal: 'Nghe hiểu tốc độ bản xứ, đọc sâu và viết luận/tóm tắt trôi chảy.', tab: null },
+        { stage: 'HSK 7–9', title: 'Cao cấp — Học thuật & Dịch thuật', cefr: 'C1–C2', vocab: '~11.000 từ', chars: '3.000 nhận diện / 1.200 viết tay', goal: 'Giao tiếp học thuật chuyên sâu, bổ sung kỹ năng Dịch biên & phiên dịch.', tab: null }
+      ];
+
+      const PINYIN_INITIALS = [
+        { p: 'b', ex: '八 (bā)', tip: 'Như "p" không bật hơi.' }, { p: 'p', ex: '趴 (pā)', tip: 'Bật hơi mạnh!' },
+        { p: 'm', ex: '妈 (mā)', tip: 'Như "m" tiếng Việt.' }, { p: 'f', ex: '发 (fā)', tip: 'Như "ph" tiếng Việt.' },
+        { p: 'd', ex: '搭 (dā)', tip: 'Như "t" không bật hơi.' }, { p: 't', ex: '他 (tā)', tip: 'Như "th" bật hơi mạnh.' },
+        { p: 'n', ex: '拿 (nā)', tip: 'Như "n" tiếng Việt.' }, { p: 'l', ex: '拉 (lā)', tip: 'Như "l" tiếng Việt.' },
+        { p: 'g', ex: '哥 (gē)', tip: 'Như "c/k" không bật hơi.' }, { p: 'k', ex: '科 (kē)', tip: 'Như "kh" bật hơi mạnh.' },
+        { p: 'h', ex: '喝 (hē)', tip: 'Giữa "h" và "kh" nhẹ.' }, { p: 'j', ex: '鸡 (jī)', tip: 'Giống "ch" nhẹ.' },
+        { p: 'q', ex: '七 (qī)', tip: 'Giống "ch" bật hơi.' }, { p: 'x', ex: '西 (xī)', tip: 'Giống "x" nhẹ.' },
+        { p: 'zh', ex: '知 (zhī)', tip: 'Cuộn lưỡi như "tr" nhẹ.' }, { p: 'ch', ex: '吃 (chī)', tip: 'Cuộn lưỡi + bật hơi.' },
+        { p: 'sh', ex: '师 (shī)', tip: 'Cuộn lưỡi như "s" nặng.' }, { p: 'r', ex: '日 (rì)', tip: 'Cuộn lưỡi nhẹ.' },
+        { p: 'z', ex: '字 (zì)', tip: 'Răng thẳng, không bật hơi.' }, { p: 'c', ex: '次 (cì)', tip: 'Răng thẳng + bật hơi.' },
+        { p: 's', ex: '四 (sì)', tip: 'Như "x" tiếng Việt.' }
+      ];
+
+      const PINYIN_FINALS = [
+        { p: 'a', ex: '妈 (mā)', tip: 'Mở rộng miệng.' }, { p: 'o', ex: '我 (wǒ)', tip: 'Tròn môi.' },
+        { p: 'e', ex: '喝 (hē)', tip: 'Giữa "ơ" và "ưa".' }, { p: 'i', ex: '你 (nǐ)', tip: 'Như "i" tiếng Việt.' },
+        { p: 'u', ex: '不 (bù)', tip: 'Tròn môi đọc "u".' }, { p: 'ü', ex: '女 (nǚ)', tip: 'Môi "u", phát âm "i".' },
+        { p: 'ai', ex: '爱 (ài)', tip: 'Như "ai".' }, { p: 'ei', ex: '美 (měi)', tip: 'Như "ây".' },
+        { p: 'ao', ex: '好 (hǎo)', tip: 'Như "ao".' }, { p: 'ou', ex: '口 (kǒu)', tip: 'Như "âu".' },
+        { p: 'an', ex: '三 (sān)', tip: 'Như "an".' }, { p: 'en', ex: '人 (rén)', tip: 'Như "ân".' },
+        { p: 'ang', ex: '糖 (táng)', tip: 'Mở rộng "ang".' }, { p: 'eng', ex: '冷 (lěng)', tip: 'Như "âng".' },
+        { p: 'ong', ex: '红 (hóng)', tip: 'Tròn môi "ung".' }
+      ];
+
+      const TONES = [
+        { t: 1, name: 'Thanh 1 (55)', mark: 'mā', zh: '妈', color: '#C83E33', path: 'M 20 22 L 140 22', desc: 'Cao và phẳng đều.' },
+        { t: 2, name: 'Thanh 2 (35)', mark: 'má', zh: '麻', color: '#1B8A6B', path: 'M 20 58 L 140 22', desc: 'Đi lên dứt khoát.' },
+        { t: 3, name: 'Thanh 3 (214)', mark: 'mǎ', zh: '马', color: '#C88A1E', path: 'M 20 72 Q 70 100 140 38', desc: 'Xuống thấp rồi vòng lên.' },
+        { t: 4, name: 'Thanh 4 (51)', mark: 'mà', zh: '骂', color: '#3B82F6', path: 'M 20 22 L 140 90', desc: 'Rơi nhanh dứt khoát.' },
+        { t: 5, name: 'Thanh nhẹ', mark: 'ma', zh: '吗', color: '#8A94A0', path: 'M 60 55 L 100 55', desc: 'Ngắn, nhẹ, thả lỏng.' }
+      ];
+
+      const SANDHI = [
+        { title: '1. Hai thanh 3 đi liền', rule: '3 + 3 → đọc thành 2 + 3', ex: [['你好', 'nǐ hǎo → ní hǎo', 'Xin chào'], ['很好', 'hěn hǎo → hén hǎo', 'Rất tốt']] },
+        { title: '2. Biến điệu của 不 (bù)', rule: 'Trước thanh 4 → đọc bú', ex: [['不是', 'bù shì → bú shì', 'Không phải'], ['不要', 'bù yào → bú yào', 'Không muốn']] },
+        { title: '3. Biến điệu của 一 (yī)', rule: 'Trước thanh 4 → yí; trước 1,2,3 → yì', ex: [['一个', 'yī gè → yí gè', 'Một cái'], ['一天', 'yī tiān → yì tiān', 'Một ngày']] }
+      ];
+
+      const VOCAB = [
+        { id: 1, s: '你好', t: '你好', py: 'nǐ hǎo', hv: 'nhĩ hảo', vi: 'xin chào', pos: 'câu chào', tip: 'Hai thanh 3 đọc thành ní hǎo.', ex: '你好，很高兴认识你！', exPy: 'Nǐ hǎo, hěn gāoxìng rènshi nǐ!', exVi: 'Xin chào, rất vui được quen bạn!', hsk: 1 },
+        { id: 2, s: '谢谢', t: '謝謝', py: 'xièxie', hv: 'tạ tạ', vi: 'cảm ơn', pos: 'động từ', tip: 'Có bộ ngôn (讠) = lời nói.', ex: '谢谢你的帮助！', exPy: 'Xièxie nǐ de bāngzhù!', exVi: 'Cảm ơn sự giúp đỡ của bạn!', hsk: 1 },
+        { id: 3, s: '不客气', t: '不客氣', py: 'bú kèqi', hv: 'bất khách khí', vi: 'đừng khách sáo', pos: 'cụm từ', tip: '不 biến điệu thành bú.', ex: '不客气，没关系。', exPy: 'Bú kèqi, méi guānxi.', exVi: 'Đừng khách sáo, không sao đâu.', hsk: 1 },
+        { id: 4, s: '对不起', t: '對不起', py: 'duìbuqǐ', hv: 'đối bất khởi', vi: 'xin lỗi', pos: 'cụm từ', tip: 'Chữ 不 ở giữa đọc nhẹ.', ex: '对不起，我来晚了。', exPy: 'Duìbuqǐ, wǒ lái wǎn le.', exVi: 'Xin lỗi, tôi đến muộn rồi.', hsk: 1 },
+        { id: 5, s: '没关系', t: '沒關係', py: 'méi guānxi', hv: 'một quan hệ', vi: 'không sao đâu', pos: 'cụm từ', tip: 'Đáp lại lời xin lỗi.', ex: '没关系，请坐。', exPy: 'Méi guānxi, qǐng zuò.', exVi: 'Không sao đâu, mời ngồi.', hsk: 1 },
+        { id: 6, s: '再见', t: '再見', py: 'zàijiàn', hv: 'tái kiến', vi: 'tạm biệt', pos: 'động từ', tip: '再 (lại) + 见 (gặp).', ex: '明天见，再见！', exPy: 'Míngtiān jiàn, zàijiàn!', exVi: 'Mai gặp nhé, tạm biệt!', hsk: 1 },
+        { id: 7, s: '请问', t: '請問', py: 'qǐngwèn', hv: 'thỉnh vấn', vi: 'xin hỏi', pos: 'động từ', tip: '问 = 门 (cửa) + 口 (miệng).', ex: '请问，地铁站在哪里？', exPy: 'Qǐngwèn, dìtiězhàn zài nǎlǐ?', exVi: 'Xin hỏi ga tàu điện ở đâu?', hsk: 1 },
+        { id: 8, s: '认识', t: '認識', py: 'rènshi', hv: 'nhận thức', vi: 'quen biết', pos: 'động từ', tip: 'Cả hai đều có bộ ngôn (讠).', ex: '很高兴认识你。', exPy: 'Hěn gāoxìng rènshi nǐ.', exVi: 'Rất vui được quen biết bạn.', hsk: 1 },
+        { id: 9, s: '一', t: '一', py: 'yī', hv: 'nhất', vi: 'một', pos: 'số từ', tip: 'Một nét ngang đơn giản.', ex: '我要一杯水。', exPy: 'Wǒ yào yì bēi shuǐ.', exVi: 'Tôi muốn một ly nước.', hsk: 1 },
+        { id: 10, s: '二', t: '二', py: 'èr', hv: 'nhị', vi: 'hai', pos: 'số từ', tip: 'Đếm số dùng 二, lượng từ dùng 两.', ex: '现在两点了。', exPy: 'Xiànzài liǎng diǎn le.', exVi: 'Bây giờ là hai giờ rồi.', hsk: 1 },
+        { id: 11, s: '三', t: '三', py: 'sān', hv: 'tam', vi: 'ba', pos: 'số từ', tip: 'Viết từ trên xuống dưới.', ex: '我有三本书。', exPy: 'Wǒ yǒu sān běn shū.', exVi: 'Tôi có ba quyển sách.', hsk: 1 },
+        { id: 12, s: '十', t: '十', py: 'shí', hv: 'thập', vi: 'mười', pos: 'số từ', tip: 'Ngang trước, sổ sau.', ex: '今天十月十日。', exPy: 'Jīntiān shí yuè shí rì.', exVi: 'Hôm nay ngày 10 tháng 10.', hsk: 1 },
+        { id: 13, s: '今天', t: '今天', py: 'jīntiān', hv: 'kim thiên', vi: 'hôm nay', pos: 'danh từ', tip: 'Trạng ngữ chỉ thời gian.', ex: '今天天气很好。', exPy: 'Jīntiān tiānqì hěn hǎo.', exVi: 'Thời tiết hôm nay rất đẹp.', hsk: 1 },
+        { id: 14, s: '明天', t: '明天', py: 'míngtiān', hv: 'minh thiên', vi: 'ngày mai', pos: 'danh từ', tip: '明 = 日 (trời) + 月 (trăng).', ex: '明天我去学校。', exPy: 'Míngtiān wǒ qù xuéxiào.', exVi: 'Ngày mai tôi đi học.', hsk: 1 },
+        { id: 15, s: '现在', t: '現在', py: 'xiànzài', hv: 'hiện tại', vi: 'bây giờ', pos: 'danh từ', tip: 'Giống Hán–Việt "hiện tại".', ex: '现在几点？', exPy: 'Xiànzài jǐ diǎn?', exVi: 'Bây giờ là mấy giờ?', hsk: 1 },
+        { id: 16, s: '时间', t: '時間', py: 'shíjiān', hv: 'thời gian', vi: 'thời gian', pos: 'danh từ', tip: 'Giống Hán–Việt "thời gian".', ex: '你明天有时间吗？', exPy: 'Nǐ míngtiān yǒu shíjiān ma?', exVi: 'Mai bạn có rảnh không?', hsk: 2 },
+        { id: 17, s: '水', t: '水', py: 'shuǐ', hv: 'thủy', vi: 'nước', pos: 'danh từ', tip: 'Giữa trước, hai bên sau.', ex: '我想喝水。', exPy: 'Wǒ xiǎng hē shuǐ.', exVi: 'Tôi muốn uống nước.', hsk: 1 },
+        { id: 18, s: '茶', t: '茶', py: 'chá', hv: 'trà', vi: 'trà', pos: 'danh từ', tip: 'Trên có bộ thảo (艹).', ex: '爸爸喜欢喝茶。', exPy: 'Bàba xǐhuan hē chá.', exVi: 'Bố thích uống trà.', hsk: 1 },
+        { id: 19, s: '奶茶', t: '奶茶', py: 'nǎichá', hv: 'nãi trà', vi: 'trà sữa', pos: 'danh từ', tip: '奶 (sữa) + 茶 (trà).', ex: '我要一杯珍珠奶茶。', exPy: 'Wǒ yào yì bēi zhēnzhū nǎichá.', exVi: 'Cho tôi một ly trà sữa trân châu.', hsk: 2 },
+        { id: 20, s: '少糖', t: '少糖', py: 'shǎo táng', hv: 'thiểu đường', vi: 'ít đường', pos: 'cụm từ', tip: '少 (ít) + 糖 (đường).', ex: '这杯奶茶少糖。', exPy: 'Zhè bēi nǎichá shǎo táng.', exVi: 'Ly trà sữa này ít đường.', hsk: 2 },
+        { id: 21, s: '去冰', t: '去冰', py: 'qù bīng', hv: 'khứ băng', vi: 'không đá', pos: 'cụm từ', tip: '去 (bỏ) + 冰 (đá lạnh).', ex: '少糖，去冰，谢谢！', exPy: 'Shǎo táng, qù bīng, xièxie!', exVi: 'Ít đường, không đá, cảm ơn!', hsk: 2 },
+        { id: 22, s: '咖啡', t: '咖啡', py: 'kāfēi', hv: 'già phi', vi: 'cà phê', pos: 'danh từ', tip: 'Phiên âm từ "coffee".', ex: '你喝咖啡吗？', exPy: 'Nǐ hē kāfēi ma?', exVi: 'Bạn uống cà phê không?', hsk: 2 },
+        { id: 23, s: '米饭', t: '米飯', py: 'mǐfàn', hv: 'mễ phạn', vi: 'cơm', pos: 'danh từ', tip: '米 (gạo) + 饭 (cơm).', ex: '晚上我吃米饭。', exPy: 'Wǎnshang wǒ chī mǐfàn.', exVi: 'Buổi tối tôi ăn cơm.', hsk: 1 },
+        { id: 24, s: '好吃', t: '好吃', py: 'hǎochī', hv: 'hảo ngật', vi: 'ngon (đồ ăn)', pos: 'tính từ', tip: '好 (tốt) + 吃 (ăn).', ex: '这个菜很好吃！', exPy: 'Zhège cài hěn hǎochī!', exVi: 'Món này rất ngon!', hsk: 1 },
+        { id: 25, s: '人', t: '人', py: 'rén', hv: 'nhân', vi: 'người', pos: 'danh từ', tip: 'Phẩy trước, mác sau.', ex: '我是越南人。', exPy: 'Wǒ shì Yuènán rén.', exVi: 'Tôi là người Việt Nam.', hsk: 1 },
+        { id: 26, s: '爸爸', t: '爸爸', py: 'bàba', hv: 'ba ba', vi: 'bố, ba', pos: 'danh từ', tip: 'Chữ sau đọc thanh nhẹ.', ex: '我爸爸是医生。', exPy: 'Wǒ bàba shì yīshēng.', exVi: 'Bố tôi là bác sĩ.', hsk: 1 },
+        { id: 27, s: '妈妈', t: '媽媽', py: 'māma', hv: 'ma ma', vi: 'mẹ, má', pos: 'danh từ', tip: '女 (nữ) + 马 (mượn âm).', ex: '妈妈在家做饭。', exPy: 'Māma zài jiā zuò fàn.', exVi: 'Mẹ nấu cơm ở nhà.', hsk: 1 },
+        { id: 28, s: '朋友', t: '朋友', py: 'péngyou', hv: 'bằng hữu', vi: 'bạn bè', pos: 'danh từ', tip: 'Chữ 友 đọc thanh nhẹ.', ex: '他是我的好朋友。', exPy: 'Tā shì wǒ de hǎo péngyou.', exVi: 'Anh ấy là bạn thân của tôi.', hsk: 1 },
+        { id: 29, s: '老师', t: '老師', py: 'lǎoshī', hv: 'lão sư', vi: 'giáo viên', pos: 'danh từ', tip: 'Hán–Việt "lão sư".', ex: '老师好！', exPy: 'Lǎoshī hǎo!', exVi: 'Em chào thầy cô ạ!', hsk: 1 },
+        { id: 30, s: '学生', t: '學生', py: 'xuésheng', hv: 'học sinh', vi: 'học sinh', pos: 'danh từ', tip: 'Hán–Việt "học sinh".', ex: '我是大学生。', exPy: 'Wǒ shì dàxuésheng.', exVi: 'Tôi là sinh viên đại học.', hsk: 1 },
+        { id: 31, s: '家', t: '家', py: 'jiā', hv: 'gia', vi: 'nhà, gia đình', pos: 'danh từ', tip: 'Mái nhà (宀) che con heo (豕).', ex: '我家有四口人。', exPy: 'Wǒ jiā yǒu sì kǒu rén.', exVi: 'Nhà tôi có 4 người.', hsk: 1 },
+        { id: 32, s: '名字', t: '名字', py: 'míngzi', hv: 'danh tự', vi: 'tên', pos: 'danh từ', tip: '名 (tên) + 字 (chữ).', ex: '你叫什么名字？', exPy: 'Nǐ jiào shénme míngzi?', exVi: 'Bạn tên là gì?', hsk: 1 },
+        { id: 33, s: '去', t: '去', py: 'qù', hv: 'khứ', vi: 'đi', pos: 'động từ', tip: 'Ngược với 来 (đến).', ex: '我去咖啡店。', exPy: 'Wǒ qù kāfēidiàn.', exVi: 'Tôi đi quán cà phê.', hsk: 1 },
+        { id: 34, s: '来', t: '來', py: 'lái', hv: 'lai', vi: 'đến', pos: 'động từ', tip: 'Hướng về phía người nói.', ex: '欢迎来越南玩！', exPy: 'Huānyíng lái Yuènán wán!', exVi: 'Chào mừng đến Việt Nam chơi!', hsk: 1 },
+        { id: 35, s: '地铁', t: '地鐵', py: 'dìtiě', hv: 'địa thiết', vi: 'tàu điện ngầm', pos: 'danh từ', tip: '地 (đất) + 铁 (sắt).', ex: '我坐地铁去上班。', exPy: 'Wǒ zuò dìtiě qù shàngbān.', exVi: 'Tôi đi làm bằng tàu điện.', hsk: 2 },
+        { id: 36, s: '学校', t: '學校', py: 'xuéxiào', hv: 'học hiệu', vi: 'trường học', pos: 'danh từ', tip: '学 (học) + 校 (trường).', ex: '学校离我家很近。', exPy: 'Xuéxiào lí wǒ jiā hěn jìn.', exVi: 'Trường học gần nhà tôi.', hsk: 1 },
+        { id: 37, s: '左', t: '左', py: 'zuǒ', hv: 'tả', vi: 'bên trái', pos: 'phương vị', tip: 'Dưới có chữ 工.', ex: '地铁站在左边。', exPy: 'Dìtiězhàn zài zuǒbiān.', exVi: 'Ga tàu ở bên trái.', hsk: 2 },
+        { id: 38, s: '右', t: '右', py: 'yòu', hv: 'hữu', vi: 'bên phải', pos: 'phương vị', tip: 'Dưới có chữ 口.', ex: '前面往右走。', exPy: 'Qiánmian wǎng yòu zǒu.', exVi: 'Phía trước rẽ phải.', hsk: 2 },
+        { id: 39, s: '哪里', t: '哪裡', py: 'nǎlǐ', hv: 'ná lý', vi: 'ở đâu', pos: 'đại từ', tip: 'Dùng để hỏi nơi chốn.', ex: '你在哪里？', exPy: 'Nǐ zài nǎlǐ?', exVi: 'Bạn đang ở đâu?', hsk: 1 },
+        { id: 40, s: '近', t: '近', py: 'jìn', hv: 'cận', vi: 'gần', pos: 'tính từ', tip: 'Trái nghĩa với 远 (xa).', ex: '这里很近。', exPy: 'Zhèlǐ hěn jìn.', exVi: 'Ở đây rất gần.', hsk: 2 },
+        { id: 41, s: '好', t: '好', py: 'hǎo', hv: 'hảo', vi: 'tốt, khỏe', pos: 'tính từ', tip: '女 (phụ nữ) + 子 (con).', ex: '好，没问题！', exPy: 'Hǎo, méi wèntí!', exVi: 'Được, không vấn đề!', hsk: 1 },
+        { id: 42, s: '爱', t: '愛', py: 'ài', hv: 'ái', vi: 'yêu, rất thích', pos: 'động từ', tip: 'Phồn thể 愛 có chữ 心 (tim).', ex: '我爱学中文。', exPy: 'Wǒ ài xué Zhōngwén.', exVi: 'Tôi yêu học tiếng Trung.', hsk: 1 },
+        { id: 43, s: '学习', t: '學習', py: 'xuéxí', hv: 'học tập', vi: 'học tập', pos: 'động từ', tip: 'Giống Hán–Việt "học tập".', ex: '我每天学习汉语。', exPy: 'Wǒ měitiān xuéxí Hànyǔ.', exVi: 'Tôi học tiếng Hán mỗi ngày.', hsk: 1 },
+        { id: 44, s: '喜欢', t: '喜歡', py: 'xǐhuan', hv: 'hỷ hoan', vi: 'thích', pos: 'động từ', tip: 'Chữ sau đọc nhẹ.', ex: '我喜欢喝奶茶。', exPy: 'Wǒ xǐhuan hē nǎichá.', exVi: 'Tôi thích uống trà sữa.', hsk: 1 },
+        { id: 45, s: '想', t: '想', py: 'xiǎng', hv: 'tưởng', vi: 'muốn, nhớ', pos: 'động từ', tip: 'Dưới có bộ tâm (心).', ex: '我想买咖啡。', exPy: 'Wǒ xiǎng mǎi kāfēi.', exVi: 'Tôi muốn mua cà phê.', hsk: 1 },
+        { id: 46, s: '买', t: '買', py: 'mǎi', hv: 'mãi', vi: 'mua', pos: 'động từ', tip: 'Khác với 卖 (mài — bán).', ex: '我想买这本书。', exPy: 'Wǒ xiǎng mǎi zhè běn shū.', exVi: 'Tôi muốn mua quyển sách này.', hsk: 1 },
+        { id: 47, s: '听', t: '聽', py: 'tīng', hv: 'thính', vi: 'nghe', pos: 'động từ', tip: 'Phồn thể có 耳 (tai).', ex: '我喜欢听中文歌。', exPy: 'Wǒ xǐhuan tīng Zhōngwén gē.', exVi: 'Tôi thích nghe nhạc Trung.', hsk: 1 },
+        { id: 48, s: '说', t: '說', py: 'shuō', hv: 'thuyết', vi: 'nói', pos: 'động từ', tip: 'Có bộ ngôn (讠).', ex: '请再说一遍。', exPy: 'Qǐng zài shuō yí biàn.', exVi: 'Xin vui lòng nói lại lần nữa.', hsk: 1 }
+      ];
+
+      const RADICALS = [
+        { res: '妈', parts: ['女', '马'], py: 'mā', vi: 'mẹ', story: 'Phụ nữ (女) + 马 (mượn âm mǎ) = 妈 (mẹ).' },
+        { res: '明', parts: ['日', '月'], py: 'míng', vi: 'sáng sủa', story: 'Mặt trời (日) + Mặt trăng (月) = sáng.' },
+        { res: '休', parts: ['人', '木'], py: 'xiū', vi: 'nghỉ ngơi', story: 'Người (人) tựa gốc cây (木) nghỉ ngơi.' },
+        { res: '好', parts: ['女', '子'], py: 'hǎo', vi: 'tốt đẹp', story: 'Mẹ (女) ôm con (子) = tốt đẹp.' },
+        { res: '问', parts: ['门', '口'], py: 'wèn', vi: 'hỏi', story: 'Trước cửa (门) mở miệng (口) hỏi.' },
+        { res: '男', parts: ['田', '力'], py: 'nán', vi: 'đàn ông', story: 'Dùng sức lực (力) làm đồng ruộng (田).' }
+      ];
+
+      const SENTENCES = [
+        { vi: 'Tôi thích uống trà sữa.', words: ['我', '喜欢', '喝', '奶茶', '。'] },
+        { vi: 'Bạn tên là gì?', words: ['你', '叫', '什么', '名字', '？'] },
+        { vi: 'Ngày mai tôi đi trường học.', words: ['明天', '我', '去', '学校', '。'] },
+        { vi: 'Xin hỏi ga tàu điện ở đâu?', words: ['请问', '地铁站', '在', '哪里', '？'] },
+        { vi: 'Món này rất ngon!', words: ['这个', '菜', '很', '好吃', '！'] }
+      ];
+
+      const STORIES = [
+        {
+          id: 'intro', level: 'HSK 1', title: 'Giới thiệu bản thân',
+          lines: [
+            { spk: 'A', vi: 'Xin chào! Bạn tên là gì?', tk: [{s:'你好',py:'nǐ hǎo',hv:'nhĩ hảo',vi:'xin chào'},{s:'，',p:1},{s:'你',py:'nǐ',hv:'nhĩ',vi:'bạn'},{s:'叫',py:'jiào',hv:'khiếu',vi:'tên là'},{s:'什么',py:'shénme',hv:'thập ma',vi:'cái gì'},{s:'名字',py:'míngzi',hv:'danh tự',vi:'tên'},{s:'？',p:1}] },
+            { spk: 'B', vi: 'Tôi là người Việt Nam, rất vui được quen bạn!', tk: [{s:'我',py:'wǒ',hv:'ngã',vi:'tôi'},{s:'是',py:'shì',hv:'thị',vi:'là'},{s:'越南人',py:'Yuènán rén',hv:'Việt Nam nhân',vi:'người Việt Nam'},{s:'，',p:1},{s:'很',py:'hěn',hv:'ngận',vi:'rất'},{s:'高兴',py:'gāoxìng',hv:'cao hứng',vi:'vui mừng'},{s:'认识',py:'rènshi',hv:'nhận thức',vi:'quen biết'},{s:'你',py:'nǐ',hv:'nhĩ',vi:'bạn'},{s:'！',p:1}] }
+          ],
+          q: 'Nhân vật B là người nước nào?', opts: ['Việt Nam', 'Trung Quốc', 'Hàn Quốc'], ans: 0
+        },
+        {
+          id: 'milktea', level: 'HSK 1', title: 'Gọi trà sữa',
+          lines: [
+            { spk: 'Bạn', vi: 'Cho tôi một ly trà sữa trân châu, ít đường, không đá.', tk: [{s:'我',py:'wǒ',hv:'ngã',vi:'tôi'},{s:'要',py:'yào',hv:'yếu',vi:'muốn'},{s:'一杯',py:'yì bēi',hv:'nhất bôi',vi:'một ly'},{s:'珍珠奶茶',py:'zhēnzhū nǎichá',hv:'trân châu nãi trà',vi:'trà sữa trân châu'},{s:'，',p:1},{s:'少糖',py:'shǎo táng',hv:'thiểu đường',vi:'ít đường'},{s:'，',p:1},{s:'去冰',py:'qù bīng',hv:'khứ băng',vi:'không đá'},{s:'。',p:1}] },
+            { spk: 'NV', vi: 'Được ạ, tổng cộng 20 tệ.', tk: [{s:'好的',py:'hǎo de',hv:'hảo đích',vi:'được ạ'},{s:'，',p:1},{s:'一共',py:'yígòng',hv:'nhất cộng',vi:'tổng cộng'},{s:'二十块',py:'èrshí kuài',hv:'nhị thập khối',vi:'20 tệ'},{s:'。',p:1}] }
+          ],
+          q: '"少糖，去冰" nghĩa là gì?', opts: ['Nhiều đường, nhiều đá', 'Ít đường, không đá', 'Nóng, không đường'], ans: 1
+        },
+        {
+          id: 'subway', level: 'HSK 2', title: 'Hỏi đường đi tàu điện',
+          lines: [
+            { spk: 'Bạn', vi: 'Xin hỏi ga tàu điện ngầm ở đâu ạ?', tk: [{s:'请问',py:'qǐngwèn',hv:'thỉnh vấn',vi:'xin hỏi'},{s:'，',p:1},{s:'地铁站',py:'dìtiězhàn',hv:'địa thiết trạm',vi:'ga tàu điện'},{s:'在',py:'zài',hv:'tại',vi:'ở'},{s:'哪里',py:'nǎlǐ',hv:'ná lý',vi:'đâu'},{s:'？',p:1}] },
+            { spk: 'Bác', vi: 'Đi thẳng rồi rẽ phải, rất gần!', tk: [{s:'一直走',py:'yìzhí zǒu',hv:'nhất trực tẩu',vi:'đi thẳng'},{s:'，',p:1},{s:'往右走',py:'wǎng yòu zǒu',hv:'vãng hữu tẩu',vi:'rẽ phải'},{s:'，',p:1},{s:'很近',py:'hěn jìn',hv:'ngận cận',vi:'rất gần'},{s:'！',p:1}] }
+          ],
+          q: '"往右走" nghĩa là gì?', opts: ['Rẽ trái', 'Rẽ phải', 'Đi thẳng'], ans: 1
+        }
+      ];
+
+      const SLANG = [
+        { zh: '加油', py: 'jiāyóu', vi: 'Cố lên!', desc: 'Nghĩa đen là "đổ thêm xăng".' },
+        { zh: '打卡', py: 'dǎkǎ', vi: 'Check-in / điểm danh', desc: 'Điểm danh học bài hoặc check-in.' },
+        { zh: 'yyds', py: 'yǒngyuǎn de shén', vi: 'Mãi đỉnh', desc: 'Viết tắt của 永远的神.' },
+        { zh: '摸鱼', py: 'mōyú', vi: 'Lén nghỉ ngơi / câu giờ', desc: 'Nghĩa đen là "mò cá" lúc làm việc.' },
+        { zh: '内卷', py: 'nèijuǎn', vi: 'Cạnh tranh kiệt sức', desc: 'Ai cũng cố quá mức.' },
+        { zh: '画蛇添足', py: 'huà shé tiān zú', vi: 'Vẽ rắn thêm chân', desc: 'Làm thừa việc không cần thiết.' }
+      ];
+
+      const PRESET_THEMES = [
+        { id: 'paper', name: 'Kem Giấy Cổ Điển', dark: false, bg: 'radial-gradient(circle at 12% 10%, rgba(214,69,58,0.10), transparent 40%), linear-gradient(135deg, #FAF5EC 0%, #EFE3D0 100%)', preview: 'linear-gradient(135deg,#D6453A,#E8D7BD)' },
+        { id: 'bamboo', name: 'Trà Đạo Rừng Trúc', dark: false, bg: 'radial-gradient(circle at 80% 15%, rgba(27,138,107,0.18), transparent 45%), linear-gradient(135deg, #EAF4EF 0%, #CFE5DA 100%)', preview: 'linear-gradient(135deg,#1B8A6B,#98C9B5)' },
+        { id: 'sunset', name: 'Hoàng Hôn Phố Cổ', dark: false, bg: 'linear-gradient(135deg, #FCE3D2 0%, #F7C2A8 45%, #E3B5C8 100%)', preview: 'linear-gradient(135deg,#E07A5F,#C08497)' },
+        { id: 'lantern', name: 'Đêm Đèn Lồng', dark: true, bg: 'radial-gradient(circle at 20% 20%, rgba(224,90,79,0.28), transparent 42%), linear-gradient(135deg, #21151B 0%, #15121A 100%)', preview: 'linear-gradient(135deg,#C83E33,#23151C)' },
+        { id: 'mint', name: 'Bạc Hà Lo-Fi', dark: false, bg: 'linear-gradient(135deg, #E2F5F4 0%, #C7E8F3 50%, #E7E6FA 100%)', preview: 'linear-gradient(135deg,#38A3A5,#8ECAE6)' },
+        { id: 'dark', name: 'Đêm Học Khuya', dark: true, bg: 'radial-gradient(circle at 85% 15%, rgba(44,196,154,0.14), transparent 45%), linear-gradient(135deg, #0E1319 0%, #17202B 100%)', preview: 'linear-gradient(135deg,#0E1319,#2C3E50)' }
+      ];
+
+      const BUILTIN_TRACKS = [
+        { id: 'builtin-lofi', name: 'Lo-Fi Đêm Học', type: 'builtin', synth: 'lofi', sub: 'Hợp âm Rhodes êm dịu' },
+        { id: 'builtin-guzheng', name: 'Cổ Tranh & Gió Trúc', type: 'builtin', synth: 'guzheng', sub: 'Ngũ cung Trung Hoa thư giãn' },
+        { id: 'builtin-rain', name: 'Mưa Bên Cửa Sổ', type: 'builtin', synth: 'rain', sub: 'Mưa dịu & nốt piano thưa' },
+        { id: 'builtin-tea', name: 'Quán Trà Yên Tĩnh', type: 'builtin', synth: 'tea', sub: 'Ambient ấm & chuông gió' }
+      ];
+
+      const BADGES = [
+        { id: 'xp1', icon: '🌱', name: 'Khởi động' },
+        { id: 'xp50', icon: '🔥', name: 'Kiên trì 50 XP' },
+        { id: 'tone1', icon: '🎯', name: 'Bắt thanh điệu' },
+        { id: 'rad3', icon: '🧩', name: 'Mê bộ thủ' },
+        { id: 'write1', icon: '🖌️', name: 'Cầm bút' },
+        { id: 'read1', icon: '📖', name: 'Ham đọc' }
+      ];
+
+      const PLACEMENT = [
+        { q: 'Thanh nào đi lên từ giữa lên cao?', opts: ['mā', 'má', 'mǎ', 'mà'], ans: 1 },
+        { q: '你好 (nǐ hǎo) đọc biến điệu thành:', opts: ['nǐ hào', 'ní hǎo', 'nì hǎo'], ans: 1 },
+        { q: '谢谢 nghĩa là gì?', opts: ['Xin lỗi', 'Cảm ơn', 'Tạm biệt'], ans: 1 },
+        { q: '少糖去冰 nghĩa là:', opts: ['Nhiều đường nhiều đá', 'Ít đường không đá', 'Không đường'], ans: 1 },
+        { q: '地铁站 là gì?', opts: ['Ga tàu điện ngầm', 'Quán cà phê', 'Trường học'], ans: 0 }
+      ];
+
+      /* ==================== 2. STATE, AUTO-RESUME & AUTO-BACKUP ==================== */
+      const STATE_KEY = 'hanlac_v2_state';
+      const SNAPS_KEY = 'hanlac_v2_snaps';
+      const WP_LS_KEY = 'hanlac_v2_wp_fallback';
+
+      const DEFAULT_STATE = {
+        xp: 0, dailyXp: 0, streak: 1, lastDate: new Date().toISOString().slice(0, 10),
+        showPinyin: true, showHanViet: true, script: 's', speed: 1.0,
+        srs: {}, mistakes: [], savedWords: [], badges: [], fallingBest: 0,
+        stats: { toneGames: 0, radicals: 0, wrote: false, read: false },
+        log: [],
+        resume: {
+          tab: 'home', fcFilter: 'all', fcIndex: 0,
+          writeChar: '好', storyId: 'intro', storyLine: 0,
+          game: 'tone', updatedAt: Date.now()
+        },
+        wp: {
+          themeId: 'paper', customUrl: '', hasIdbImage: false,
+          blur: 0, overlay: 20, bright: 100, cardOp: 86, dark: false
+        },
+        music: {
+          trackId: 'builtin-lofi', vol: 18, rain: 0, vinyl: 0,
+          loop: 'all', duck: true, collapsed: false
+        }
+      };
+
+      function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STATE_KEY);
+          if (!raw) return clone(DEFAULT_STATE);
+          const p = JSON.parse(raw);
+          return {
+            ...clone(DEFAULT_STATE), ...p,
+            stats: { ...DEFAULT_STATE.stats, ...(p.stats || {}) },
+            resume: { ...DEFAULT_STATE.resume, ...(p.resume || {}) },
+            wp: { ...DEFAULT_STATE.wp, ...(p.wp || {}) },
+            music: { ...DEFAULT_STATE.music, ...(p.music || {}) }
+          };
+        } catch (e) { return clone(DEFAULT_STATE); }
+      }
+
+      let state = loadState();
+      let dirtyForSnap = false;
+      let fcReviewedSinceSnap = 0;
+
+      function formatTime(ts) {
+        const d = new Date(ts);
+        return d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      }
+      function formatDateTime(ts) {
+        const d = new Date(ts);
+        return d.toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+      }
+
+      function saveState(markFlash = true) {
+        state.resume.updatedAt = Date.now();
+        try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (e) {}
+        dirtyForSnap = true;
+        if (markFlash) {
+          const badge = document.getElementById('save-badge');
+          const txt = document.getElementById('save-badge-text');
+          if (txt) txt.textContent = 'Đã tự lưu • ' + formatTime(Date.now());
+          if (badge) {
+            badge.classList.remove('flash');
+            void badge.offsetWidth;
+            badge.classList.add('flash');
+            setTimeout(() => badge.classList.remove('flash'), 600);
+          }
+        }
+      }
+
+      function loadSnaps() {
+        try { return JSON.parse(localStorage.getItem(SNAPS_KEY) || '[]'); } catch (e) { return []; }
+      }
+      function createSnapshot(reason) {
+        try {
+          const snaps = loadSnaps();
+          snaps.unshift({ id: Date.now(), reason: reason || 'Tự động lưu', xp: state.xp, tab: state.resume.tab, data: clone(state) });
+          while (snaps.length > 5) snaps.pop();
+          localStorage.setItem(SNAPS_KEY, JSON.stringify(snaps));
+          dirtyForSnap = false;
+          const el = document.getElementById('home-snap-count');
+          if (el) el.textContent = snaps.length;
+        } catch (e) {}
+      }
+
+      function addLog(text) {
+        state.log.unshift({ text, at: Date.now() });
+        if (state.log.length > 8) state.log.pop();
+        saveState(false);
+      }
+
+      function toast(msg, kind = '') {
+        const wrap = document.getElementById('toast-wrap');
+        const el = document.createElement('div');
+        el.className = 'toast ' + kind;
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 260); }, 2500);
+      }
+
+      function addXP(amount, reason) {
+        const today = new Date().toISOString().slice(0, 10);
+        if (state.lastDate !== today) { state.dailyXp = 0; state.streak += 1; state.lastDate = today; }
+        state.xp += amount;
+        state.dailyXp += amount;
+        if (reason) { toast(`+${amount} XP · ${reason}`, 'ok'); addLog(`${reason} (+${amount} XP)`); }
+        const unlock = (id) => { if (!state.badges.includes(id)) state.badges.push(id); };
+        if (state.xp > 0) unlock('xp1');
+        if (state.xp >= 50) unlock('xp50');
+        if (state.stats.toneGames >= 1) unlock('tone1');
+        if (state.stats.radicals >= 3) unlock('rad3');
+        if (state.stats.wrote) unlock('write1');
+        if (state.stats.read) unlock('read1');
+        saveState();
+        updateStatsUI();
+      }
+
+      function addMistake(word) {
+        if (!state.mistakes.some(m => m.s === word.s)) {
+          state.mistakes.unshift({ s: word.s, py: word.py || '', vi: word.vi || '' });
+          if (state.mistakes.length > 50) state.mistakes.pop();
+        }
+        saveState();
+        updateStatsUI();
+      }
+
+      /* ==================== 3. INDEXEDDB CHO ẢNH NỀN & NHẠC CÁ NHÂN ==================== */
+      let idb = null;
+      function openDB() {
+        return new Promise((resolve) => {
+          if (idb) return resolve(idb);
+          if (!window.indexedDB) return resolve(null);
+          try {
+            const req = indexedDB.open('hanlac_v2_media', 1);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains('wp')) db.createObjectStore('wp');
+              if (!db.objectStoreNames.contains('tracks')) db.createObjectStore('tracks', { keyPath: 'id' });
+            };
+            req.onsuccess = (e) => { idb = e.target.result; resolve(idb); };
+            req.onerror = () => resolve(null);
+          } catch (e) { resolve(null); }
+        });
+      }
+      async function idbPut(store, val, key) {
+        const db = await openDB();
+        if (!db) return false;
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(store, 'readwrite');
+            const st = tx.objectStore(store);
+            if (key !== undefined) st.put(val, key); else st.put(val);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          } catch (e) { resolve(false); }
+        });
+      }
+      async function idbGet(store, key) {
+        const db = await openDB();
+        if (!db) return null;
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(store, 'readonly');
+            const req = tx.objectStore(store).get(key);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          } catch (e) { resolve(null); }
+        });
+      }
+      async function idbGetAll(store) {
+        const db = await openDB();
+        if (!db) return [];
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(store, 'readonly');
+            const req = tx.objectStore(store).getAll();
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = () => resolve([]);
+          } catch (e) { resolve([]); }
+        });
+      }
+      async function idbDelete(store, key) {
+        const db = await openDB();
+        if (!db) return;
+        try { db.transaction(store, 'readwrite').objectStore(store).delete(key); } catch (e) {}
+      }
+
+      /* ==================== 4. WALLPAPER STUDIO ==================== */
+      let wpObjectUrl = '';
+      async function applyWallpaper() {
+        const layer = document.getElementById('wallpaper-layer');
+        const overlay = document.getElementById('wallpaper-overlay');
+        const theme = PRESET_THEMES.find(t => t.id === state.wp.themeId) || PRESET_THEMES[0];
+
+        document.body.classList.toggle('dark-ui', !!state.wp.dark);
+        document.documentElement.style.setProperty('--wp-blur', state.wp.blur + 'px');
+        document.documentElement.style.setProperty('--wp-bright', (state.wp.bright / 100).toFixed(2));
+        document.documentElement.style.setProperty('--card-opacity', (state.wp.cardOp / 100).toFixed(2));
+
+        const cardRgb = state.wp.dark ? '24, 30, 38' : '255, 255, 255';
+        document.documentElement.style.setProperty('--card-bg', `rgba(${cardRgb}, ${(state.wp.cardOp / 100).toFixed(2)})`);
+        const ovRgb = state.wp.dark ? '8, 10, 14' : '250, 245, 236';
+        overlay.style.background = `rgba(${ovRgb}, ${(state.wp.overlay / 100).toFixed(2)})`;
+
+        if (state.wp.customUrl) {
+          layer.style.backgroundImage = `url("${state.wp.customUrl}")`;
+        } else if (state.wp.hasIdbImage) {
+          const blob = await idbGet('wp', 'current');
+          if (blob) {
+            if (wpObjectUrl) URL.revokeObjectURL(wpObjectUrl);
+            wpObjectUrl = URL.createObjectURL(blob);
+            layer.style.backgroundImage = `url("${wpObjectUrl}")`;
+          } else {
+            try {
+              const fb = localStorage.getItem(WP_LS_KEY);
+              layer.style.backgroundImage = fb ? `url("${fb}")` : theme.bg;
+            } catch (e) { layer.style.backgroundImage = theme.bg; }
+          }
+        } else {
+          layer.style.backgroundImage = theme.bg;
+        }
+
+        // Sync sliders
+        const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        document.getElementById('sl-blur').value = state.wp.blur; setTxt('val-blur', state.wp.blur + 'px');
+        document.getElementById('sl-overlay').value = state.wp.overlay; setTxt('val-overlay', state.wp.overlay + '%');
+        document.getElementById('sl-bright').value = state.wp.bright; setTxt('val-bright', state.wp.bright + '%');
+        document.getElementById('sl-card-op').value = state.wp.cardOp; setTxt('val-card-op', state.wp.cardOp + '%');
+        renderPresetThemes();
+      }
+
+      function renderPresetThemes() {
+        const el = document.getElementById('preset-themes');
+        if (!el) return;
+        el.innerHTML = PRESET_THEMES.map(t => `
+          <div class="theme-swatch ${!state.wp.customUrl && !state.wp.hasIdbImage && state.wp.themeId === t.id ? 'active' : ''}" data-theme="${t.id}" style="background:${t.preview}">
+            <span>${t.name}</span>
+          </div>
+        `).join('');
+      }
+
+      async function handleWallpaperFile(file) {
+        if (!file || !file.type.startsWith('image/')) return toast('Vui lòng chọn file ảnh hợp lệ!', 'warn');
+        const saved = await idbPut('wp', file, 'current');
+        state.wp.customUrl = '';
+        state.wp.hasIdbImage = true;
+        if (!saved) {
+          // Fallback compressed data URL into localStorage
+          const reader = new FileReader();
+          reader.onload = () => {
+            try { localStorage.setItem(WP_LS_KEY, reader.result); } catch (e) {}
+            saveState(); applyWallpaper();
+          };
+          reader.readAsDataURL(file);
+        } else {
+          saveState(); applyWallpaper();
+        }
+        toast('Đã đặt hình nền cá nhân!', 'ok');
+      }
+
+      /* ==================== 5. CHILL MUSIC ENGINE (WEB AUDIO + USER MP3) ==================== */
+      let audioCtx = null;
+      let masterGain = null;
+      let synthTimer = null;
+      let rainGain = null, vinylGain = null;
+      let userAudio = new Audio();
+      let userTracks = []; // loaded from IndexedDB
+      let isPlaying = false;
+      let isDucking = false;
+      let studyTimerId = null, studyTimerEnd = 0;
+
+      function ensureAudioCtx() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          audioCtx = new AC();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = (state.music.vol / 100) * 0.45;
+          masterGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function applyVolumes() {
+        const duckFactor = isDucking && state.music.duck ? 0.25 : 1;
+        const v = (state.music.vol / 100) * duckFactor;
+        if (masterGain && audioCtx) masterGain.gain.setTargetAtTime(v * 0.45, audioCtx.currentTime, 0.08);
+        userAudio.volume = Math.max(0, Math.min(1, v));
+        if (rainGain && audioCtx) rainGain.gain.setTargetAtTime((state.music.rain / 100) * 0.14 * duckFactor, audioCtx.currentTime, 0.1);
+        if (vinylGain && audioCtx) vinylGain.gain.setTargetAtTime((state.music.vinyl / 100) * 0.08 * duckFactor, audioCtx.currentTime, 0.1);
+      }
+
+      function setupAmbienceNodes() {
+        const ctx = ensureAudioCtx();
+        if (!ctx || rainGain) return;
+        const bufSize = ctx.sampleRate * 2;
+        const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        let last = 0;
+        for (let i = 0; i < bufSize; i++) {
+          const white = Math.random() * 2 - 1;
+          last = (last + 0.04 * white) / 1.04;
+          data[i] = last * 3.0;
+        }
+        const rainSrc = ctx.createBufferSource(); rainSrc.buffer = buf; rainSrc.loop = true;
+        const rainFilter = ctx.createBiquadFilter(); rainFilter.type = 'lowpass'; rainFilter.frequency.value = 950;
+        rainGain = ctx.createGain(); rainGain.gain.value = 0;
+        rainSrc.connect(rainFilter); rainFilter.connect(rainGain); rainGain.connect(ctx.destination);
+        rainSrc.start();
+
+        const vinSrc = ctx.createBufferSource(); vinSrc.buffer = buf; vinSrc.loop = true;
+        const vinFilter = ctx.createBiquadFilter(); vinFilter.type = 'highpass'; vinFilter.frequency.value = 1800;
+        vinylGain = ctx.createGain(); vinylGain.gain.value = 0;
+        vinSrc.connect(vinFilter); vinFilter.connect(vinylGain); vinylGain.connect(ctx.destination);
+        vinSrc.start();
+      }
+
+      function stopSynth() {
+        if (synthTimer) { clearInterval(synthTimer); synthTimer = null; }
+      }
+
+      function playNote(freq, dur, type = 'sine', gainVal = 0.25) {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        g.gain.setValueAtTime(0.0001, ctx.currentTime);
+        g.gain.linearRampToValueAtTime(gainVal, ctx.currentTime + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+        osc.connect(g); g.connect(masterGain);
+        osc.start(); osc.stop(ctx.currentTime + dur + 0.05);
+      }
+
+      function startSynth(kind) {
+        stopSynth();
+        setupAmbienceNodes();
+        applyVolumes();
+        let step = 0;
+        const lofiChords = [[261.6, 329.6, 392.0, 493.9], [220.0, 261.6, 329.6, 392.0], [174.6, 220.0, 261.6, 329.6], [196.0, 246.9, 293.7, 392.0]];
+        const penta = [261.6, 293.7, 329.6, 392.0, 440.0, 523.3, 587.3, 659.3];
+        if (kind === 'lofi') {
+          const tick = () => {
+            const ch = lofiChords[step % lofiChords.length];
+            ch.forEach((f, i) => setTimeout(() => playNote(f, 2.2, 'triangle', 0.12), i * 35));
+            step++;
+          };
+          tick(); synthTimer = setInterval(tick, 2400);
+        } else if (kind === 'guzheng') {
+          const tick = () => {
+            const f = penta[(step * 3 + Math.floor(Math.random() * 2)) % penta.length];
+            playNote(f, 1.9, 'triangle', 0.18);
+            if (step % 3 === 0) playNote(f / 2, 2.4, 'sine', 0.1);
+            step++;
+          };
+          tick(); synthTimer = setInterval(tick, 1100);
+        } else if (kind === 'rain') {
+          const tick = () => {
+            if (Math.random() > 0.35) playNote(penta[Math.floor(Math.random() * penta.length)], 2.2, 'sine', 0.1);
+          };
+          tick(); synthTimer = setInterval(tick, 1800);
+        } else {
+          const tick = () => {
+            const ch = lofiChords[step % 2];
+            ch.forEach(f => playNote(f / 2, 3.2, 'sine', 0.08));
+            if (step % 2 === 0) playNote(783.9, 1.4, 'sine', 0.05);
+            step++;
+          };
+          tick(); synthTimer = setInterval(tick, 3200);
+        }
+      }
+
+      function getAllTracks() { return [...BUILTIN_TRACKS, ...userTracks]; }
+      function getCurrentTrack() {
+        const list = getAllTracks();
+        return list.find(t => t.id === state.music.trackId) || list[0];
+      }
+
+      function playCurrentTrack() {
+        const tr = getCurrentTrack();
+        if (!tr) return;
+        state.music.trackId = tr.id;
+        isPlaying = true;
+        try {
+          if (tr.type === 'builtin') {
+            userAudio.pause();
+            startSynth(tr.synth);
+          } else {
+            stopSynth();
+            setupAmbienceNodes();
+            if (!tr._url && tr.blob) tr._url = URL.createObjectURL(tr.blob);
+            if (userAudio.src !== tr._url) userAudio.src = tr._url;
+            applyVolumes();
+            userAudio.play().catch(() => toast('Hãy nhấn lại Phát để trình duyệt mở âm thanh.', 'warn'));
+          }
+        } catch (e) {}
+        saveState(false);
+        updateMusicUI();
+      }
+
+      function pauseMusic() {
+        isPlaying = false;
+        stopSynth();
+        try { userAudio.pause(); } catch (e) {}
+        updateMusicUI();
+      }
+
+      function togglePlayMusic() { if (isPlaying) pauseMusic(); else playCurrentTrack(); }
+
+      function stepTrack(dir) {
+        const list = getAllTracks();
+        let idx = Math.max(0, list.findIndex(t => t.id === state.music.trackId));
+        if (state.music.loop === 'shuffle') idx = Math.floor(Math.random() * list.length);
+        else idx = (idx + dir + list.length) % list.length;
+        state.music.trackId = list[idx].id;
+        playCurrentTrack();
+      }
+
+      userAudio.addEventListener('ended', () => {
+        if (state.music.loop === 'one') { userAudio.currentTime = 0; userAudio.play().catch(() => {}); }
+        else stepTrack(1);
+      });
+
+      function updateMusicUI() {
+        const tr = getCurrentTrack();
+        document.getElementById('mp-title').textContent = tr ? tr.name : 'Nhạc chill';
+        document.getElementById('mp-sub').textContent = isPlaying ? 'Đang phát êm dịu...' : (tr ? tr.sub || 'Tạm dừng' : '');
+        document.getElementById('mp-play').textContent = isPlaying ? '⏸' : '▶';
+        document.getElementById('st-play').textContent = isPlaying ? '⏸ Tạm dừng' : '▶ Phát nhạc';
+        document.getElementById('mp-vol').value = state.music.vol;
+        document.getElementById('sl-mvol').value = state.music.vol;
+        document.getElementById('val-mvol').textContent = state.music.vol + '%';
+        document.getElementById('sl-rain').value = state.music.rain;
+        document.getElementById('val-rain').textContent = state.music.rain + '%';
+        document.getElementById('sl-vinyl').value = state.music.vinyl;
+        document.getElementById('val-vinyl').textContent = state.music.vinyl + '%';
+        document.getElementById('chk-duck').checked = !!state.music.duck;
+        document.getElementById('sel-loop').value = state.music.loop;
+        document.getElementById('mini-player').classList.toggle('collapsed', !!state.music.collapsed);
+
+        const wrap = document.getElementById('playlist-wrap');
+        wrap.innerHTML = getAllTracks().map(t => `
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:10px;border:1px solid ${t.id === state.music.trackId ? 'var(--primary)' : 'var(--border)'};background:${t.id === state.music.trackId ? 'rgba(200,62,51,0.09)' : 'transparent'}">
+            <div style="cursor:pointer;flex:1;min-width:0" data-pick-track="${t.id}">
+              <div style="font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.name}</div>
+              <div style="font-size:10px;color:var(--muted)">${t.type === 'builtin' ? 'Chill tích hợp' : 'Nhạc cá nhân'}</div>
+            </div>
+            ${t.type === 'user' ? `<button class="btn btn-sm" data-del-track="${t.id}" style="padding:2px 7px">✕</button>` : ''}
+          </div>
+        `).join('');
+      }
+
+      /* ==================== 6. TTS WITH SMART AUTO-DUCKING ==================== */
+      function speakZh(text) {
+        if (!text) return;
+        isDucking = true; applyVolumes();
+        const restore = () => { setTimeout(() => { isDucking = false; applyVolumes(); }, 250); };
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = 'zh-CN';
+            u.rate = state.speed || 1.0;
+            u.onend = restore; u.onerror = restore;
+            window.speechSynthesis.speak(u);
+            setTimeout(restore, 3500);
+          } else restore();
+        } catch (e) { restore(); }
+      }
+
+      function playToneBeep(tone) {
+        try {
+          const ctx = ensureAudioCtx();
+          if (!ctx) return;
+          const osc = ctx.createOscillator(); const g = ctx.createGain();
+          const now = ctx.currentTime;
+          if (tone === 1) { osc.frequency.setValueAtTime(340, now); osc.frequency.linearRampToValueAtTime(340, now + 0.36); }
+          else if (tone === 2) { osc.frequency.setValueAtTime(220, now); osc.frequency.exponentialRampToValueAtTime(355, now + 0.36); }
+          else if (tone === 3) { osc.frequency.setValueAtTime(215, now); osc.frequency.exponentialRampToValueAtTime(145, now + 0.24); osc.frequency.exponentialRampToValueAtTime(260, now + 0.48); }
+          else if (tone === 4) { osc.frequency.setValueAtTime(360, now); osc.frequency.exponentialRampToValueAtTime(145, now + 0.3); }
+          else { osc.frequency.setValueAtTime(230, now); osc.frequency.linearRampToValueAtTime(210, now + 0.14); }
+          g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(0.18, now + 0.03); g.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+          osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + 0.52);
+        } catch (e) {}
+      }
+
+      /* ==================== 7. NAVIGATION & VIEWS ==================== */
+      let fallingTimer = null;
+      let readingSeqActive = false;
+
+      function switchTab(tab, save = true) {
+        if (fallingTimer) { clearInterval(fallingTimer); fallingTimer = null; }
+        readingSeqActive = false;
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        const el = document.getElementById('view-' + tab);
+        if (el) el.classList.add('active');
+        document.querySelectorAll('#main-nav .nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+        document.getElementById('dict-popup').classList.remove('open');
+
+        if (save) {
+          state.resume.tab = tab;
+          saveState();
+          createSnapshot('Chuyển mục: ' + tabName(tab));
+        }
+
+        if (tab === 'home') renderHome();
+        if (tab === 'pinyin') renderPinyin('initials');
+        if (tab === 'vocab') renderVocab();
+        if (tab === 'write') renderWrite();
+        if (tab === 'games') renderGame(state.resume.game || 'tone');
+        if (tab === 'reading') renderReading();
+        if (tab === 'progress') renderProgress();
+      }
+
+      function tabName(tab) {
+        return { home: 'Lộ trình', pinyin: 'Pinyin & Thanh điệu', vocab: 'Từ vựng & SRS', write: 'Tập viết', games: 'Trò chơi', reading: 'Đọc hiểu', progress: 'Tiến độ' }[tab] || tab;
+      }
+
+      function updateStatsUI() {
+        document.getElementById('hdr-xp').textContent = `⭐ ${state.xp} XP`;
+        document.getElementById('hdr-streak').textContent = `🔥 ${state.streak} ngày`;
+        const mastered = VOCAB.filter(w => state.srs[w.id] && state.srs[w.id].reps >= 2).length;
+        document.getElementById('home-daily-xp').textContent = `${Math.min(state.dailyXp, 50)}/50`;
+        document.getElementById('home-daily-bar').style.width = `${Math.min(100, Math.round(state.dailyXp * 2))}%`;
+        document.getElementById('home-mastered').textContent = `${mastered}/48`;
+        document.getElementById('home-mistakes').textContent = state.mistakes.length;
+        document.getElementById('home-badges').textContent = `${state.badges.length}/${BADGES.length}`;
+        document.getElementById('home-snap-count').textContent = loadSnaps().length;
+      }
+
+      function getResumeSummary() {
+        const r = state.resume;
+        if (r.tab === 'vocab') {
+          const w = VOCAB[Math.min(r.fcIndex || 0, VOCAB.length - 1)];
+          return { title: `Flashcard • Thẻ ${(r.fcIndex || 0) + 1}/${VOCAB.length} (${w.s})`, sub: `Bộ lọc: ${r.fcFilter} • Cập nhật ${formatDateTime(r.updatedAt)}` };
+        }
+        if (r.tab === 'write') return { title: `Tập viết • Chữ "${r.writeChar || '好'}"`, sub: `Cập nhật ${formatDateTime(r.updatedAt)}` };
+        if (r.tab === 'reading') {
+          const st = STORIES.find(s => s.id === r.storyId) || STORIES[0];
+          return { title: `Đọc hiểu • ${st.title} (Câu ${(r.storyLine || 0) + 1})`, sub: `Cập nhật ${formatDateTime(r.updatedAt)}` };
+        }
+        if (r.tab === 'games') return { title: `Trò chơi • ${r.game}`, sub: `Cập nhật ${formatDateTime(r.updatedAt)}` };
+        return { title: tabName(r.tab), sub: `Cập nhật ${formatDateTime(r.updatedAt)}` };
+      }
+
+      function renderHome() {
+        updateStatsUI();
+        const sum = getResumeSummary();
+        document.getElementById('resume-title').textContent = sum.title;
+        document.getElementById('resume-detail').textContent = sum.sub;
+        document.getElementById('roadmap-grid').innerHTML = ROADMAP.map(r => `
+          <div style="padding:14px;border-radius:14px;border:1px solid var(--border);background:rgba(128,128,128,0.04);display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="chip ${r.tab ? 'chip-accent' : ''}">${r.stage} · ${r.cefr}</span>
+              <span style="font-size:11px;font-weight:700;color:${r.tab ? 'var(--accent)' : 'var(--muted)'}">${r.tab ? '✅ Đã mở' : 'Lộ trình'}</span>
+            </div>
+            <div style="font-weight:800;font-size:15px">${r.title}</div>
+            <div style="font-size:12px;color:var(--muted)">${r.goal}</div>
+            <div style="font-size:11px"><strong>Từ:</strong> ${r.vocab} · <strong>Chữ:</strong> ${r.chars}</div>
+            ${r.tab ? `<button class="btn btn-sm btn-accent" data-goto="${r.tab}" style="align-self:flex-start;margin-top:4px">Vào học →</button>` : ''}
+          </div>
+        `).join('');
+      }
+
+      /* PINYIN */
+      function renderPinyin(sub) {
+        document.querySelectorAll('#pinyin-subnav .btn').forEach(b => b.classList.toggle('btn-primary', b.dataset.psub === sub));
+        const body = document.getElementById('pinyin-body');
+        if (sub === 'initials' || sub === 'finals') {
+          const list = sub === 'initials' ? PINYIN_INITIALS : PINYIN_FINALS;
+          body.innerHTML = `<div class="grid grid-4">${list.map(x => `
+            <div class="glass card" style="cursor:pointer;padding:12px" data-speak="${x.ex.split(' ')[0]}">
+              <div style="display:flex;justify-content:space-between"><strong style="font-size:22px;color:var(--primary)">${x.p}</strong><span>🔊</span></div>
+              <div style="font-size:12px;font-weight:700">${x.ex}</div>
+              <div style="font-size:11px;color:var(--muted)">${x.tip}</div>
+            </div>
+          `).join('')}</div>`;
+        } else if (sub === 'tones') {
+          body.innerHTML = `<div class="grid grid-3">${TONES.map(t => `
+            <div class="glass card" style="text-align:center">
+              <div style="font-weight:800;color:${t.color}">${t.name}</div>
+              <svg viewBox="0 0 160 110" style="width:100%;height:84px">
+                <line x1="20" y1="22" x2="140" y2="22" stroke="rgba(128,128,128,0.25)" stroke-dasharray="3 3"/>
+                <line x1="20" y1="55" x2="140" y2="55" stroke="rgba(128,128,128,0.25)" stroke-dasharray="3 3"/>
+                <line x1="20" y1="90" x2="140" y2="90" stroke="rgba(128,128,128,0.25)" stroke-dasharray="3 3"/>
+                <path d="${t.path}" fill="none" stroke="${t.color}" stroke-width="6" stroke-linecap="round"/>
+              </svg>
+              <div style="font-size:24px;font-weight:800">${t.mark} <span class="zh" style="color:var(--muted)">${t.zh}</span></div>
+              <div style="font-size:12px;color:var(--muted);margin:6px 0">${t.desc}</div>
+              <button class="btn btn-sm btn-primary" data-tone-demo="${t.t}" data-speak="${t.zh}">🔊 Nghe mẫu</button>
+            </div>
+          `).join('')}</div>`;
+        } else {
+          body.innerHTML = `<div class="grid grid-3">${SANDHI.map(s => `
+            <div class="glass card">
+              <div style="font-weight:800;margin-bottom:6px">${s.title}</div>
+              <div class="chip chip-gold" style="margin-bottom:10px">${s.rule}</div>
+              ${s.ex.map(e => `<div class="btn" style="width:100%;justify-content:space-between;margin-bottom:6px" data-speak="${e[0]}"><span class="zh" style="font-size:18px">${e[0]}</span><span style="font-size:11px;color:var(--accent)">${e[1]} · ${e[2]}</span></div>`).join('')}
+            </div>
+          `).join('')}</div>`;
+        }
+      }
+
+      /* VOCAB & FLASHCARD SRS */
+      let fcList = [...VOCAB];
+      let fcFlipped = false;
+
+      function applyVocabToggles() {
+        document.body.classList.toggle('hide-pinyin', !state.showPinyin);
+        document.body.classList.toggle('hide-hanviet', !state.showHanViet);
+        document.getElementById('tgl-pinyin').textContent = 'Pinyin: ' + (state.showPinyin ? 'Bật' : 'Tắt');
+        document.getElementById('tgl-hv').textContent = 'Hán–Việt: ' + (state.showHanViet ? 'Bật' : 'Tắt');
+        document.getElementById('tgl-script').textContent = state.script === 's' ? 'Giản thể' : 'Phồn thể';
+        document.getElementById('tgl-speed').textContent = '🔊 ' + state.speed + 'x';
+      }
+
+      function getFcList() {
+        const f = state.resume.fcFilter || 'all';
+        const now = Date.now();
+        if (f === 'hsk1') return VOCAB.filter(w => w.hsk === 1);
+        if (f === 'hsk2') return VOCAB.filter(w => w.hsk === 2);
+        if (f === 'due') return VOCAB.filter(w => !state.srs[w.id] || state.srs[w.id].next <= now);
+        if (f === 'mistakes') { const m = new Set(state.mistakes.map(x => x.s)); return VOCAB.filter(w => m.has(w.s)); }
+        if (f === 'saved') { const sv = new Set(state.savedWords.map(x => x.s)); return VOCAB.filter(w => sv.has(w.s)); }
+        return [...VOCAB];
+      }
+
+      function wordText(w) { return state.script === 't' ? (w.t || w.s) : w.s; }
+
+      function renderVocab() {
+        applyVocabToggles();
+        document.getElementById('fc-filter').value = state.resume.fcFilter || 'all';
+        fcList = getFcList();
+        if (fcList.length === 0) {
+          document.getElementById('fc-counter').textContent = '0/0';
+          document.getElementById('fc-front').innerHTML = '<div style="margin:auto"><strong>Không có thẻ nào trong bộ lọc này!</strong></div>';
+          document.getElementById('fc-back').innerHTML = '';
+        } else {
+          if (state.resume.fcIndex >= fcList.length) state.resume.fcIndex = 0;
+          if (state.resume.fcIndex < 0) state.resume.fcIndex = fcList.length - 1;
+          const w = fcList[state.resume.fcIndex];
+          const zh = wordText(w);
+          document.getElementById('fc-counter').textContent = `Thẻ ${state.resume.fcIndex + 1}/${fcList.length}`;
+          document.getElementById('fc-card').classList.toggle('flipped', fcFlipped);
+          document.getElementById('fc-front').innerHTML = `
+            <div style="display:flex;justify-content:space-between"><span class="chip">${w.pos}</span><span class="chip chip-primary">HSK ${w.hsk}</span></div>
+            <div style="margin:auto 0">
+              <div class="zh" style="font-size:62px;font-weight:700;line-height:1.1">${zh}</div>
+              <div class="t-pinyin" style="font-size:20px;font-weight:700;color:var(--accent);margin-top:6px">${w.py}</div>
+              <div class="t-hanviet chip chip-gold" style="margin-top:6px">${w.hv.toUpperCase()}</div>
+            </div>
+            <div style="display:flex;justify-content:center;gap:8px;align-items:center">
+              <button class="btn btn-sm" data-speak="${zh}">🔊 Nghe phát âm</button>
+              <span style="font-size:11px;color:var(--muted)">Chạm thẻ để lật</span>
+            </div>
+          `;
+          document.getElementById('fc-back').innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center"><span class="zh" style="font-size:24px;font-weight:700;color:var(--primary)">${zh}</span><button class="btn btn-sm" data-speak="${w.ex}">🔊 Nghe ví dụ</button></div>
+            <div style="margin:auto 0">
+              <div style="font-size:26px;font-weight:800">${w.vi}</div>
+              <div class="t-hanviet" style="font-size:12px;color:var(--gold);font-weight:700">Hán–Việt: ${w.hv.toUpperCase()}</div>
+              <div style="margin:10px 0;padding:8px 12px;border-radius:12px;background:rgba(200,138,30,0.12);font-size:12px">💡 ${w.tip}</div>
+              <div style="padding:10px;border-radius:12px;background:rgba(128,128,128,0.08);font-size:13px">
+                <div class="zh" style="font-weight:700">${w.ex}</div>
+                <div class="t-pinyin" style="font-size:11px;color:var(--accent)">${w.exPy}</div>
+                <div style="font-size:11px;color:var(--muted)">${w.exVi}</div>
+              </div>
+            </div>
+            <div style="font-size:11px;color:var(--muted)">Chấm mức nhớ bên dưới để lên lịch ôn</div>
+          `;
+        }
+        renderNotebook();
+      }
+
+      function renderNotebook() {
+        const q = (document.getElementById('nb-search').value || '').trim().toLowerCase();
+        const f = document.getElementById('nb-filter').value;
+        const mSet = new Set(state.mistakes.map(m => m.s));
+        const svSet = new Set(state.savedWords.map(m => m.s));
+        const list = VOCAB.filter(w => {
+          if (f === 'hsk1' && w.hsk !== 1) return false;
+          if (f === 'hsk2' && w.hsk !== 2) return false;
+          if (f === 'mastered' && !(state.srs[w.id] && state.srs[w.id].reps >= 2)) return false;
+          if (f === 'learning' && (state.srs[w.id] && state.srs[w.id].reps >= 2)) return false;
+          if (f === 'mistakes' && !mSet.has(w.s)) return false;
+          if (f === 'saved' && !svSet.has(w.s)) return false;
+          if (!q) return true;
+          return w.s.includes(q) || w.py.toLowerCase().includes(q) || w.vi.toLowerCase().includes(q) || w.hv.toLowerCase().includes(q);
+        });
+        document.getElementById('nb-grid').innerHTML = list.map(w => `
+          <div style="padding:12px;border-radius:14px;border:1px solid var(--border);background:rgba(128,128,128,0.04);display:flex;justify-content:space-between;gap:8px">
+            <div>
+              <div class="zh" style="font-size:22px;font-weight:700">${wordText(w)}</div>
+              <div class="t-pinyin" style="font-size:12px;color:var(--accent);font-weight:700">${w.py}</div>
+              <div class="t-hanviet" style="font-size:10px;color:var(--gold);font-weight:700">${w.hv.toUpperCase()}</div>
+              <div style="font-size:13px;font-weight:700;margin-top:2px">${w.vi}</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <button class="btn btn-sm" data-speak="${wordText(w)}">🔊</button>
+              <button class="btn btn-sm" data-go-write="${w.s[0]}" title="Tập viết">🖌️</button>
+            </div>
+          </div>
+        `).join('') || '<div style="color:var(--muted);font-size:13px">Không tìm thấy từ phù hợp.</div>';
+      }
+
+      /* WRITING */
+      let writeStrokes = [], isDrawing = false, curStroke = null, ghostVisible = true, hwInst = null, hwLoaded = false;
+
+      function renderWrite() {
+        const ch = state.resume.writeChar || '好';
+        const info = VOCAB.find(w => w.s.includes(ch));
+        document.getElementById('w-info-char').textContent = ch;
+        document.getElementById('w-info-py').textContent = info ? info.py : '';
+        document.getElementById('w-info-vi').textContent = info ? info.vi : 'Chữ tự chọn';
+        document.getElementById('w-ghost').textContent = ch;
+        document.getElementById('w-speak-btn').dataset.speak = ch;
+
+        const seen = new Set();
+        const chars = [];
+        VOCAB.forEach(w => { for (const c of w.s) { if (!seen.has(c) && /[\u4e00-\u9fff]/.test(c)) { seen.add(c); chars.push(c); } } });
+        document.getElementById('write-char-grid').innerHTML = chars.map(c => `
+          <button class="btn btn-sm zh ${c === ch ? 'btn-primary' : ''}" data-wpick="${c}" style="font-size:20px;padding:8px 0">${c}</button>
+        `).join('');
+        redrawCanvas();
+      }
+
+      function redrawCanvas() {
+        const cv = document.getElementById('write-canvas');
+        const ctx = cv.getContext('2d');
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        writeStrokes.forEach(st => {
+          ctx.strokeStyle = st.color; ctx.lineWidth = st.size; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          ctx.beginPath();
+          st.pts.forEach((p, i) => { if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+          ctx.stroke();
+        });
+      }
+
+      function loadHanziWriter(cb) {
+        if (window.HanziWriter) return cb(true);
+        if (hwLoaded) return cb(false);
+        hwLoaded = true;
+        const sc = document.createElement('script');
+        sc.src = 'https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js';
+        sc.onload = () => cb(!!window.HanziWriter);
+        sc.onerror = () => cb(false);
+        document.head.appendChild(sc);
+      }
+
+      /* GAMES */
+      let toneRound = 0, toneScore = 0, curTone = null;
+      let fallScore = 0, fallLives = 3, fallY = 0, fallWord = null, fallOpts = [];
+      let radIdx = 0, radPick = [];
+      let sentIdx = 0, sentPick = [];
+
+      function renderGame(g) {
+        if (fallingTimer) { clearInterval(fallingTimer); fallingTimer = null; }
+        state.resume.game = g; saveState(false);
+        document.querySelectorAll('#game-selector .btn').forEach(b => b.classList.toggle('btn-primary', b.dataset.game === g));
+        if (g === 'tone') { toneRound = 0; toneScore = 0; nextTone(); }
+        if (g === 'falling') startFalling();
+        if (g === 'radical') { radIdx = 0; radPick = []; renderRadical(); }
+        if (g === 'sentence') { sentIdx = 0; sentPick = []; renderSentence(); }
+      }
+
+      function nextTone() {
+        if (toneRound >= 6) {
+          state.stats.toneGames++;
+          addXP(Math.max(10, Math.round(toneScore / 2)), `Bắt thanh điệu (${toneScore} điểm)`);
+          document.getElementById('game-stage').innerHTML = `<div style="text-align:center;padding:24px"><div style="font-size:44px">🏆</div><h3>Hoàn thành: ${toneScore} điểm!</h3><button class="btn btn-primary" data-replay="tone">Chơi lại</button></div>`;
+          return;
+        }
+        toneRound++;
+        const t = TONES[Math.floor(Math.random() * 4)];
+        curTone = t;
+        document.getElementById('game-stage').innerHTML = `
+          <div style="text-align:center;max-width:460px;margin:0 auto">
+            <div style="display:flex;justify-content:space-between;font-weight:700;font-size:13px"><span>Lượt ${toneRound}/6</span><span>Điểm: ${toneScore}</span></div>
+            <div style="margin:18px 0;font-size:46px;font-weight:800">ma</div>
+            <button class="btn btn-accent" id="btn-tone-play" style="margin-bottom:14px">🔊 Nghe âm thanh</button>
+            <div class="grid grid-2">
+              ${TONES.slice(0, 4).map(x => `<button class="btn" data-tone-ans="${x.t}" style="flex-direction:column;padding:12px"><span style="color:${x.color};font-weight:800">${x.name}</span><span style="font-size:11px;color:var(--muted)">${x.desc}</span></button>`).join('')}
+            </div>
+            <div id="tone-fb" style="margin-top:12px;font-weight:700;font-size:14px"></div>
+          </div>
+        `;
+        playToneBeep(curTone.t);
+      }
+
+      function startFalling() {
+        fallScore = 0; fallLives = 3; spawnFall();
+        fallingTimer = setInterval(() => {
+          fallY += 1.4;
+          const el = document.getElementById('fall-tok');
+          if (el) el.style.top = fallY + 'px';
+          if (fallY > 235) {
+            fallLives--;
+            addMistake(fallWord);
+            if (fallLives <= 0) {
+              clearInterval(fallingTimer); fallingTimer = null;
+              if (fallScore > state.fallingBest) state.fallingBest = fallScore;
+              addXP(Math.max(10, Math.round(fallScore / 2)), `Chữ rơi (${fallScore} điểm)`);
+              document.getElementById('game-stage').innerHTML = `<div style="text-align:center;padding:24px"><div style="font-size:44px">☄️</div><h3>Kết thúc: ${fallScore} điểm (Kỷ lục: ${state.fallingBest})</h3><button class="btn btn-primary" data-replay="falling">Chơi lại</button></div>`;
+            } else spawnFall();
+          }
+        }, 30);
+      }
+      function spawnFall() {
+        fallY = 0;
+        fallWord = VOCAB[Math.floor(Math.random() * VOCAB.length)];
+        const d = VOCAB.filter(x => x.id !== fallWord.id).sort(() => Math.random() - 0.5).slice(0, 3);
+        fallOpts = [fallWord, ...d].sort(() => Math.random() - 0.5);
+        document.getElementById('game-stage').innerHTML = `
+          <div style="max-width:520px;margin:0 auto">
+            <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:8px"><span>${'❤️'.repeat(fallLives)}</span><span>Điểm: ${fallScore}</span></div>
+            <div class="falling-arena"><div class="falling-token zh" id="fall-tok" style="top:0">${fallWord.s}</div></div>
+            <div class="grid grid-2" style="margin-top:10px">
+              ${fallOpts.map((o, i) => `<button class="btn" data-fall-ans="${i}">${o.vi}</button>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderRadical() {
+        if (radIdx >= RADICALS.length) {
+          addXP(20, 'Hoàn thành Ghép bộ thủ');
+          document.getElementById('game-stage').innerHTML = `<div style="text-align:center;padding:24px"><div style="font-size:44px">🧩</div><h3>Xuất sắc! Bạn đã ghép đủ ${RADICALS.length} chữ.</h3><button class="btn btn-primary" data-replay="radical">Chơi lại</button></div>`;
+          return;
+        }
+        const p = RADICALS[radIdx];
+        const pool = [...p.parts, '火', '水', '心', '山'].filter((v, i, a) => a.indexOf(v) === i).slice(0, 6).sort(() => Math.random() - 0.5);
+        document.getElementById('game-stage').innerHTML = `
+          <div style="text-align:center;max-width:460px;margin:0 auto">
+            <div style="font-size:13px;font-weight:700;color:var(--muted)">Chữ ${radIdx + 1}/${RADICALS.length}</div>
+            <h3 style="margin:8px 0">Ghép 2 bộ thủ tạo nghĩa: <span style="color:var(--primary)">${p.vi} (${p.py})</span></h3>
+            <div style="font-size:28px;margin:14px 0" class="zh">[ ${radPick[0] || '?'} ] + [ ${radPick[1] || '?'} ]</div>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+              ${pool.map(ch => `<button class="btn zh" data-rad-pick="${ch}" style="font-size:24px;min-width:56px">${ch}</button>`).join('')}
+            </div>
+            <div id="rad-fb" style="margin-top:12px;font-size:13px;font-weight:700"></div>
+          </div>
+        `;
+      }
+
+      function renderSentence() {
+        if (sentIdx >= SENTENCES.length) {
+          addXP(20, 'Hoàn thành Xếp câu');
+          document.getElementById('game-stage').innerHTML = `<div style="text-align:center;padding:24px"><div style="font-size:44px">🧱</div><h3>Tuyệt vời! Bạn đã xếp đúng ${SENTENCES.length} câu.</h3><button class="btn btn-primary" data-replay="sentence">Chơi lại</button></div>`;
+          return;
+        }
+        const p = SENTENCES[sentIdx];
+        const remain = p.words.map((w, i) => ({ w, i })).filter(o => !sentPick.some(c => c.i === o.i));
+        document.getElementById('game-stage').innerHTML = `
+          <div style="max-width:520px;margin:0 auto;text-align:center">
+            <div style="font-size:13px;font-weight:700;color:var(--muted)">Câu ${sentIdx + 1}/${SENTENCES.length}</div>
+            <h3 style="margin:8px 0">"${p.vi}"</h3>
+            <div style="min-height:54px;padding:10px;border-radius:14px;border:2px dashed var(--border);margin:12px 0;display:flex;gap:6px;flex-wrap:wrap;justify-content:center">
+              ${sentPick.map((c, pos) => `<button class="btn btn-primary btn-sm zh" data-sent-rm="${pos}" style="font-size:17px">${c.w}</button>`).join('') || '<span style="font-size:12px;color:var(--muted)">Chạm thẻ từ bên dưới...</span>'}
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:12px">
+              ${remain.map(o => `<button class="btn btn-sm zh" data-sent-add="${o.i}" style="font-size:17px">${o.w}</button>`).join('')}
+            </div>
+            <div style="display:flex;gap:8px;justify-content:center">
+              <button class="btn btn-accent" id="btn-sent-check">Kiểm tra</button>
+              <button class="btn" id="btn-sent-clear">Xếp lại</button>
+            </div>
+          </div>
+        `;
+      }
+
+      /* READING */
+      function renderReading() {
+        document.getElementById('story-tabs').innerHTML = STORIES.map(st => `
+          <button class="btn btn-sm ${state.resume.storyId === st.id ? 'btn-primary' : ''}" data-story="${st.id}">${st.level} · ${st.title}</button>
+        `).join('');
+        const st = STORIES.find(s => s.id === state.resume.storyId) || STORIES[0];
+        document.getElementById('story-body').innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+            <div><span class="chip chip-accent">${st.level}</span> <strong style="font-size:18px;margin-left:6px">${st.title}</strong></div>
+            <div style="display:flex;gap:6px">
+              <button class="btn btn-sm btn-accent" id="btn-read-all">🔊 Đọc cả bài</button>
+              <button class="btn btn-sm" id="btn-read-stop">⏹ Dừng</button>
+            </div>
+          </div>
+          ${st.lines.map((ln, li) => `
+            <div class="r-line ${state.resume.storyLine === li ? 'reading-now' : ''}" id="r-line-${li}">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+                <div>
+                  <span class="chip chip-primary" style="margin-right:6px">${ln.spk}</span>
+                  ${ln.tk.map((t, ti) => t.p ? `<span class="zh" style="font-size:20px">${t.s}</span>` : `<span class="r-token" data-tk="${li}-${ti}"><span class="t-pinyin">${t.py}</span><span class="zh">${t.s}</span></span>`).join('')}
+                  <div style="font-size:12px;color:var(--muted);margin-top:4px">${ln.vi}</div>
+                </div>
+                <button class="btn btn-sm" data-read-line="${li}">🔊</button>
+              </div>
+            </div>
+          `).join('')}
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
+            <div style="font-weight:800;font-size:14px;margin-bottom:8px">🧠 Đọc hiểu nhanh: ${st.q}</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              ${st.opts.map((o, i) => `<button class="btn btn-sm" data-sq="${i}">${o}</button>`).join('')}
+            </div>
+          </div>
+        `;
+        document.getElementById('slang-grid').innerHTML = SLANG.map(s => `
+          <div style="padding:12px;border-radius:14px;border:1px solid var(--border);background:rgba(128,128,128,0.04);cursor:pointer" data-speak="${s.zh}">
+            <div style="display:flex;justify-content:space-between"><strong class="zh" style="font-size:20px;color:var(--primary)">${s.zh}</strong><span>🔊</span></div>
+            <div class="t-pinyin" style="font-size:11px;color:var(--accent);font-weight:700">${s.py}</div>
+            <div style="font-size:13px;font-weight:800">${s.vi}</div>
+            <div style="font-size:11px;color:var(--muted)">${s.desc}</div>
+          </div>
+        `).join('');
+      }
+
+      /* PROGRESS */
+      function renderProgress() {
+        const mastered = VOCAB.filter(w => state.srs[w.id] && state.srs[w.id].reps >= 2).length;
+        document.getElementById('pg-xp').textContent = state.xp;
+        document.getElementById('pg-streak').textContent = `${state.streak} ngày`;
+        document.getElementById('pg-mastered').textContent = `${mastered}/48`;
+        document.getElementById('pg-best').textContent = state.fallingBest;
+
+        const snaps = loadSnaps();
+        document.getElementById('snapshots-list').innerHTML = snaps.length ? snaps.map(sn => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:12px;border:1px solid var(--border);font-size:12px">
+            <div><strong>${formatDateTime(sn.id)}</strong> · ${sn.reason} <span style="color:var(--muted)">(${sn.xp} XP)</span></div>
+            <button class="btn btn-sm btn-accent" data-restore-snap="${sn.id}">Khôi phục</button>
+          </div>
+        `).join('') : '<div style="font-size:12px;color:var(--muted)">Chưa có snapshot nào. Hệ thống sẽ tự tạo khi bạn học.</div>';
+
+        document.getElementById('activity-log').innerHTML = state.log.length ? state.log.map(l => `
+          <div style="display:flex;justify-content:space-between;padding:7px 10px;border-radius:10px;background:rgba(128,128,128,0.06);font-size:12px">
+            <span>${l.text}</span><span style="color:var(--muted)">${formatTime(l.at)}</span>
+          </div>
+        `).join('') : '<div style="font-size:12px;color:var(--muted)">Chưa có hoạt động gần đây.</div>';
+
+        document.getElementById('badges-grid').innerHTML = BADGES.map(b => `
+          <div style="text-align:center;padding:10px;border-radius:12px;border:1px solid var(--border);opacity:${state.badges.includes(b.id) ? 1 : 0.4}">
+            <div style="font-size:26px">${b.icon}</div>
+            <div style="font-size:11px;font-weight:700">${b.name}</div>
+          </div>
+        `).join('');
+
+        document.getElementById('mistakes-list').innerHTML = state.mistakes.length ? state.mistakes.map((m, i) => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-radius:10px;border:1px solid var(--border);font-size:12px">
+            <div><strong class="zh" style="font-size:16px">${m.s}</strong> ${m.py} — ${m.vi}</div>
+            <button class="btn btn-sm" data-rm-mistake="${i}">Đã thuộc</button>
+          </div>
+        `).join('') : '<div style="font-size:12px;color:var(--muted)">Tuyệt vời! Chưa có từ hay sai nào.</div>';
+      }
+
+      /* ==================== 8. EVENT DELEGATION & HANDLERS ==================== */
+      let activeDictWord = null;
+
+      function bindEvents() {
+        // Global click delegation
+        document.addEventListener('click', (e) => {
+          const t = e.target.closest('button, [data-speak], [data-goto], [data-theme], [data-pick-track], [data-tk], .brand');
+          if (!t) return;
+
+          if (t.matches('[data-action="goto-home"]')) return switchTab('home');
+          if (t.dataset.tab) return switchTab(t.dataset.tab);
+          if (t.dataset.goto) return switchTab(t.dataset.goto);
+          if (t.dataset.psub) return renderPinyin(t.dataset.psub);
+          if (t.dataset.toneDemo) { playToneBeep(Number(t.dataset.toneDemo)); }
+          if (t.dataset.speak) { e.stopPropagation(); speakZh(t.dataset.speak); return; }
+
+          if (t.dataset.goWrite) { state.resume.writeChar = t.dataset.goWrite; saveState(); return switchTab('write'); }
+          if (t.dataset.wpick) { state.resume.writeChar = t.dataset.wpick; writeStrokes = []; saveState(); renderWrite(); return; }
+          if (t.dataset.wmode) {
+            const isHz = t.dataset.wmode === 'hanzi';
+            document.getElementById('w-canvas-wrap').style.display = isHz ? 'none' : 'block';
+            document.getElementById('w-hanzi-wrap').style.display = isHz ? 'block' : 'none';
+            document.querySelectorAll('[data-wmode]').forEach(b => b.classList.toggle('btn-primary', b.dataset.wmode === t.dataset.wmode));
+            if (isHz) loadHanziWriter((ok) => {
+              const target = document.getElementById('hanzi-target');
+              target.innerHTML = '';
+              if (!ok) { document.getElementById('hanzi-status').textContent = 'Không tải được Hanzi Writer (offline). Hãy dùng Bảng vẽ tự do!'; return; }
+              hwInst = window.HanziWriter.create(target, state.resume.writeChar || '好', { width: 250, height: 250, padding: 12, showOutline: true, strokeColor: '#1E242B', drawingColor: '#C83E33' });
+              document.getElementById('hanzi-status').textContent = 'Sẵn sàng! Nhấn Mô phỏng nét hoặc Quiz.';
+            });
+            return;
+          }
+
+          if (t.dataset.rate && fcList.length) {
+            const w = fcList[state.resume.fcIndex];
+            const r = Number(t.dataset.rate);
+            const rec = state.srs[w.id] || { reps: 0, next: 0 };
+            if (r === 1) { rec.reps = 0; rec.next = Date.now() + 60000; addMistake(w); }
+            else if (r === 2) { rec.next = Date.now() + 600000; addMistake(w); }
+            else if (r === 3) { rec.reps++; rec.next = Date.now() + 86400000; addXP(5, `Ôn xong thẻ ${w.s}`); }
+            else { rec.reps += 2; rec.next = Date.now() + 345600000; addXP(8, `Thuộc nhanh thẻ ${w.s}`); }
+            state.srs[w.id] = rec;
+            fcFlipped = false;
+            state.resume.fcIndex = (state.resume.fcIndex + 1) % fcList.length;
+            fcReviewedSinceSnap++;
+            if (fcReviewedSinceSnap >= 5) { fcReviewedSinceSnap = 0; createSnapshot('Ôn xong 5 thẻ Flashcard'); }
+            saveState(); renderVocab(); return;
+          }
+
+          if (t.dataset.game) return renderGame(t.dataset.game);
+          if (t.dataset.replay) return renderGame(t.dataset.replay);
+          if (t.dataset.toneAns) {
+            const ans = Number(t.dataset.toneAns);
+            const fb = document.getElementById('tone-fb');
+            if (ans === curTone.t) { toneScore += 15; fb.textContent = `✅ Đúng! ${curTone.name}`; fb.style.color = 'var(--accent)'; }
+            else { fb.textContent = `❌ Sai! Đáp án: ${curTone.name}`; fb.style.color = 'var(--primary)'; addMistake({ s: curTone.zh, py: curTone.mark, vi: curTone.name }); }
+            setTimeout(nextTone, 800); return;
+          }
+          if (t.dataset.fallAns !== undefined) {
+            const opt = fallOpts[Number(t.dataset.fallAns)];
+            if (opt && opt.id === fallWord.id) { fallScore += 10; speakZh(fallWord.s); spawnFall(); }
+            else { fallLives--; addMistake(fallWord); toast(`Sai! ${fallWord.s} = ${fallWord.vi}`, 'warn'); if (fallLives <= 0) { clearInterval(fallingTimer); fallingTimer = null; if (fallScore > state.fallingBest) state.fallingBest = fallScore; addXP(Math.max(10, Math.round(fallScore / 2)), 'Chơi Chữ rơi'); renderGame('falling'); } else spawnFall(); }
+            return;
+          }
+          if (t.dataset.radPick) {
+            const p = RADICALS[radIdx];
+            if (radPick.length < 2) radPick.push(t.dataset.radPick);
+            if (radPick.length === 2) {
+              if ([...radPick].sort().join('') === [...p.parts].sort().join('')) {
+                state.stats.radicals++; speakZh(p.res);
+                toast(`Đúng! ${p.res} — ${p.story}`, 'ok');
+                radIdx++; radPick = [];
+              } else { toast('Chưa đúng cặp bộ thủ, thử lại nhé!', 'warn'); radPick = []; }
+            }
+            renderRadical(); return;
+          }
+          if (t.dataset.sentAdd !== undefined) {
+            const p = SENTENCES[sentIdx];
+            const i = Number(t.dataset.sentAdd);
+            sentPick.push({ i, w: p.words[i] }); renderSentence(); return;
+          }
+          if (t.dataset.sentRm !== undefined) { sentPick.splice(Number(t.dataset.sentRm), 1); renderSentence(); return; }
+
+          if (t.dataset.story) { state.resume.storyId = t.dataset.story; state.resume.storyLine = 0; saveState(); renderReading(); return; }
+          if (t.dataset.readLine !== undefined) {
+            const li = Number(t.dataset.readLine);
+            const st = STORIES.find(s => s.id === state.resume.storyId) || STORIES[0];
+            state.resume.storyLine = li; saveState(); renderReading();
+            speakZh(st.lines[li].tk.map(x => x.s).join('')); return;
+          }
+          if (t.dataset.tk) {
+            const [li, ti] = t.dataset.tk.split('-').map(Number);
+            const st = STORIES.find(s => s.id === state.resume.storyId) || STORIES[0];
+            const tk = st.lines[li].tk[ti];
+            activeDictWord = tk; speakZh(tk.s);
+            const dp = document.getElementById('dict-popup');
+            dp.innerHTML = `
+              <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                <div><div class="zh" style="font-size:28px;font-weight:700;color:var(--primary)">${tk.s}</div><div style="font-size:13px;color:var(--accent);font-weight:700">${tk.py} · <span style="color:var(--gold)">${tk.hv.toUpperCase()}</span></div></div>
+                <button class="btn btn-sm" id="dp-close">✕</button>
+              </div>
+              <div style="font-size:14px;font-weight:800;margin:6px 0">${tk.vi}</div>
+              <div style="display:flex;gap:6px"><button class="btn btn-sm" data-speak="${tk.s}" style="flex:1">🔊 Nghe</button><button class="btn btn-sm btn-accent" id="dp-save" style="flex:1">+ Lưu sổ tay</button></div>
+            `;
+            dp.classList.add('open');
+            document.getElementById('dp-close').onclick = () => dp.classList.remove('open');
+            document.getElementById('dp-save').onclick = () => {
+              if (!state.savedWords.some(x => x.s === tk.s)) state.savedWords.unshift(tk);
+              saveState(); toast(`Đã lưu "${tk.s}" vào Sổ tay!`, 'ok'); dp.classList.remove('open');
+            };
+            return;
+          }
+          if (t.dataset.sq !== undefined) {
+            const st = STORIES.find(s => s.id === state.resume.storyId) || STORIES[0];
+            if (Number(t.dataset.sq) === st.ans) { state.stats.read = true; addXP(15, `Đọc hiểu "${st.title}"`); }
+            else toast('Chưa đúng, thử đọc lại đoạn trên nhé!', 'warn');
+            return;
+          }
+
+          if (t.dataset.theme) {
+            const th = PRESET_THEMES.find(x => x.id === t.dataset.theme);
+            if (th) { state.wp.themeId = th.id; state.wp.customUrl = ''; state.wp.hasIdbImage = false; state.wp.dark = th.dark; state.wp.blur = 0; state.wp.overlay = th.dark ? 15 : 18; saveState(); applyWallpaper(); }
+            return;
+          }
+          if (t.dataset.pickTrack) { state.music.trackId = t.dataset.pickTrack; playCurrentTrack(); return; }
+          if (t.dataset.delTrack) {
+            const id = t.dataset.delTrack;
+            userTracks = userTracks.filter(x => x.id !== id);
+            idbDelete('tracks', id);
+            if (state.music.trackId === id) { state.music.trackId = BUILTIN_TRACKS[0].id; if (isPlaying) playCurrentTrack(); }
+            updateMusicUI(); return;
+          }
+          if (t.dataset.restoreSnap) {
+            const sn = loadSnaps().find(x => x.id === Number(t.dataset.restoreSnap));
+            if (sn && sn.data) { state = sn.data; saveState(); applyWallpaper(); updateMusicUI(); updateStatsUI(); renderProgress(); toast('Đã khôi phục bản sao lưu!', 'ok'); }
+            return;
+          }
+          if (t.dataset.rmMistake !== undefined) { state.mistakes.splice(Number(t.dataset.rmMistake), 1); saveState(); renderProgress(); updateStatsUI(); return; }
+          if (t.dataset.stab) {
+            const isM = t.dataset.stab === 'music';
+            document.getElementById('studio-wallpaper').style.display = isM ? 'none' : 'block';
+            document.getElementById('studio-music').style.display = isM ? 'block' : 'none';
+            document.querySelectorAll('#studio-tabs .btn').forEach(b => b.classList.toggle('btn-primary', b.dataset.stab === t.dataset.stab));
+            return;
+          }
+        });
+
+        // Specific buttons
+        document.getElementById('resume-go-btn').onclick = () => switchTab(state.resume.tab || 'vocab', false);
+        document.getElementById('return-resume-btn').onclick = () => { document.getElementById('return-banner').classList.remove('show'); switchTab(state.resume.tab || 'vocab', false); };
+        document.getElementById('return-dismiss-btn').onclick = () => document.getElementById('return-banner').classList.remove('show');
+        document.getElementById('open-placement-btn').onclick = openPlacementModal;
+
+        // Vocab controls
+        document.getElementById('fc-card').onclick = (e) => { if (!e.target.closest('button')) { fcFlipped = !fcFlipped; document.getElementById('fc-card').classList.toggle('flipped', fcFlipped); } };
+        document.getElementById('fc-filter').onchange = (e) => { state.resume.fcFilter = e.target.value; state.resume.fcIndex = 0; fcFlipped = false; saveState(); renderVocab(); };
+        document.getElementById('fc-prev').onclick = () => { state.resume.fcIndex--; fcFlipped = false; saveState(); renderVocab(); };
+        document.getElementById('fc-next').onclick = () => { state.resume.fcIndex++; fcFlipped = false; saveState(); renderVocab(); };
+        document.getElementById('nb-search').oninput = renderNotebook;
+        document.getElementById('nb-filter').onchange = renderNotebook;
+        document.getElementById('tgl-pinyin').onclick = () => { state.showPinyin = !state.showPinyin; saveState(); applyVocabToggles(); };
+        document.getElementById('tgl-hv').onclick = () => { state.showHanViet = !state.showHanViet; saveState(); applyVocabToggles(); };
+        document.getElementById('tgl-script').onclick = () => { state.script = state.script === 's' ? 't' : 's'; saveState(); renderVocab(); };
+        document.getElementById('tgl-speed').onclick = () => { state.speed = state.speed === 1.0 ? 0.75 : 1.0; saveState(); applyVocabToggles(); };
+
+        // Writing Canvas
+        const cv = document.getElementById('write-canvas');
+        const getPt = (e) => { const r = cv.getBoundingClientRect(); const p = e.touches ? e.touches[0] : e; return { x: p.clientX - r.left, y: p.clientY - r.top }; };
+        cv.addEventListener('mousedown', (e) => { isDrawing = true; curStroke = { color: document.getElementById('w-color').value, size: Number(document.getElementById('w-size').value), pts: [getPt(e)] }; });
+        cv.addEventListener('mousemove', (e) => { if (!isDrawing) return; curStroke.pts.push(getPt(e)); writeStrokes.push(curStroke); redrawCanvas(); writeStrokes.pop(); });
+        window.addEventListener('mouseup', () => { if (isDrawing && curStroke) { writeStrokes.push(curStroke); curStroke = null; } isDrawing = false; });
+        cv.addEventListener('touchstart', (e) => { e.preventDefault(); isDrawing = true; curStroke = { color: document.getElementById('w-color').value, size: Number(document.getElementById('w-size').value), pts: [getPt(e)] }; }, { passive: false });
+        cv.addEventListener('touchmove', (e) => { if (!isDrawing) return; e.preventDefault(); curStroke.pts.push(getPt(e)); writeStrokes.push(curStroke); redrawCanvas(); writeStrokes.pop(); }, { passive: false });
+        cv.addEventListener('touchend', () => { if (isDrawing && curStroke) { writeStrokes.push(curStroke); curStroke = null; } isDrawing = false; });
+        document.getElementById('w-undo').onclick = () => { writeStrokes.pop(); redrawCanvas(); };
+        document.getElementById('w-clear').onclick = () => { writeStrokes = []; redrawCanvas(); };
+        document.getElementById('w-toggle-ghost').onclick = (e) => { ghostVisible = !ghostVisible; document.getElementById('w-ghost').style.opacity = ghostVisible ? '1' : '0'; e.target.textContent = ghostVisible ? 'Ẩn mẫu mờ' : 'Hiện mẫu mờ'; };
+        document.getElementById('write-custom-btn').onclick = () => { const v = document.getElementById('write-custom-input').value.trim(); if (v) { state.resume.writeChar = v[0]; writeStrokes = []; saveState(); renderWrite(); } };
+        document.getElementById('w-mark-done').onclick = () => { state.stats.wrote = true; addXP(10, `Luyện viết chữ ${state.resume.writeChar}`); };
+        document.getElementById('hz-animate').onclick = () => { if (hwInst) hwInst.animateCharacter(); };
+        document.getElementById('hz-quiz').onclick = () => { if (hwInst) hwInst.quiz({ onComplete: () => { state.stats.wrote = true; addXP(12, `Quiz nét chữ ${state.resume.writeChar}`); } }); };
+
+        // Game helpers (delegate dynamic buttons)
+        document.getElementById('game-stage').addEventListener('click', (e) => {
+          if (e.target.id === 'btn-tone-play' && curTone) playToneBeep(curTone.t);
+          if (e.target.id === 'btn-sent-clear') { sentPick = []; renderSentence(); }
+          if (e.target.id === 'btn-sent-check') {
+            const p = SENTENCES[sentIdx];
+            if (sentPick.map(c => c.w).join('') === p.words.join('')) {
+              speakZh(p.words.join('')); toast('Chính xác!', 'ok'); sentIdx++; sentPick = []; renderSentence();
+            } else { toast('Chưa đúng thứ tự, thử lại nhé!', 'warn'); addMistake({ s: p.words.join(''), py: '', vi: p.vi }); }
+          }
+        });
+
+        // Reading sequential playback
+        document.getElementById('story-body').addEventListener('click', (e) => {
+          if (e.target.id === 'btn-read-stop') readingSeqActive = false;
+          if (e.target.id === 'btn-read-all') {
+            const st = STORIES.find(s => s.id === state.resume.storyId) || STORIES[0];
+            readingSeqActive = true;
+            let i = 0;
+            const step = () => {
+              if (!readingSeqActive || i >= st.lines.length) return;
+              state.resume.storyLine = i; saveState(false); renderReading();
+              speakZh(st.lines[i].tk.map(x => x.s).join(''));
+              i++; setTimeout(step, 2600);
+            };
+            step();
+          }
+        });
+
+        // Progress & Backup
+        document.getElementById('btn-manual-snap').onclick = () => { createSnapshot('Lưu thủ công'); renderProgress(); toast('Đã tạo bản sao lưu mới!', 'ok'); };
+        document.getElementById('btn-export-json').onclick = () => {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+          a.download = `han-lac-v2-backup-${new Date().toISOString().slice(0, 10)}.json`;
+          a.click();
+          toast('Đã xuất file .json!', 'ok');
+        };
+        document.getElementById('input-import-json').onchange = (e) => {
+          const f = e.target.files[0]; if (!f) return;
+          const r = new FileReader();
+          r.onload = () => {
+            try { state = { ...clone(DEFAULT_STATE), ...JSON.parse(r.result) }; saveState(); applyWallpaper(); updateMusicUI(); updateStatsUI(); renderProgress(); toast('Khôi phục dữ liệu thành công!', 'ok'); }
+            catch (err) { toast('File sao lưu không hợp lệ!', 'warn'); }
+          };
+          r.readAsText(f);
+        };
+        document.getElementById('btn-reset-all').onclick = () => {
+          state = clone(DEFAULT_STATE); localStorage.removeItem(SNAPS_KEY); saveState(); applyWallpaper(); updateMusicUI(); updateStatsUI(); renderProgress(); toast('Đã đặt lại toàn bộ dữ liệu!', 'ok');
+        };
+        document.getElementById('pg-review-mistakes').onclick = () => { state.resume.fcFilter = 'mistakes'; state.resume.fcIndex = 0; switchTab('vocab'); };
+
+        // Studio Drawer
+        const openStudio = (sub) => {
+          document.getElementById('studio-drawer').classList.add('open');
+          if (sub) {
+            const isM = sub === 'music';
+            document.getElementById('studio-wallpaper').style.display = isM ? 'none' : 'block';
+            document.getElementById('studio-music').style.display = isM ? 'block' : 'none';
+            document.querySelectorAll('#studio-tabs .btn').forEach(b => b.classList.toggle('btn-primary', b.dataset.stab === sub));
+          }
+        };
+        document.getElementById('open-studio-btn').onclick = () => openStudio('wallpaper');
+        document.getElementById('mp-open-studio').onclick = () => openStudio('music');
+        document.getElementById('close-studio-btn').onclick = () => document.getElementById('studio-drawer').classList.remove('open');
+        document.getElementById('studio-drawer').onclick = (e) => { if (e.target.id === 'studio-drawer') e.target.classList.remove('open'); };
+
+        // Wallpaper controls
+        const wpInput = document.getElementById('wp-file-input');
+        wpInput.onchange = (e) => handleWallpaperFile(e.target.files[0]);
+        const dz = document.getElementById('wp-drop-zone');
+        dz.ondragover = (e) => { e.preventDefault(); dz.classList.add('drag'); };
+        dz.ondragleave = () => dz.classList.remove('drag');
+        dz.ondrop = (e) => { e.preventDefault(); dz.classList.remove('drag'); handleWallpaperFile(e.dataTransfer.files[0]); };
+        document.getElementById('wp-url-apply').onclick = () => {
+          const u = document.getElementById('wp-url-input').value.trim();
+          if (!u) return;
+          state.wp.customUrl = u; state.wp.hasIdbImage = false; saveState(); applyWallpaper(); toast('Đã áp dụng ảnh URL!', 'ok');
+        };
+        document.getElementById('sl-blur').oninput = (e) => { state.wp.blur = Number(e.target.value); saveState(); applyWallpaper(); };
+        document.getElementById('sl-overlay').oninput = (e) => { state.wp.overlay = Number(e.target.value); saveState(); applyWallpaper(); };
+        document.getElementById('sl-bright').oninput = (e) => { state.wp.bright = Number(e.target.value); saveState(); applyWallpaper(); };
+        document.getElementById('sl-card-op').oninput = (e) => { state.wp.cardOp = Number(e.target.value); saveState(); applyWallpaper(); };
+        document.getElementById('btn-toggle-dark').onclick = () => { state.wp.dark = !state.wp.dark; saveState(); applyWallpaper(); };
+        document.getElementById('btn-reset-wp').onclick = () => { state.wp = clone(DEFAULT_STATE.wp); idbDelete('wp', 'current'); saveState(); applyWallpaper(); toast('Đã đặt lại hình nền mặc định!', 'ok'); };
+
+        // Music controls
+        document.getElementById('mp-play').onclick = togglePlayMusic;
+        document.getElementById('st-play').onclick = togglePlayMusic;
+        document.getElementById('mp-prev').onclick = () => stepTrack(-1);
+        document.getElementById('st-prev').onclick = () => stepTrack(-1);
+        document.getElementById('mp-next').onclick = () => stepTrack(1);
+        document.getElementById('st-next').onclick = () => stepTrack(1);
+        document.getElementById('mp-collapse').onclick = () => { state.music.collapsed = true; saveState(false); updateMusicUI(); };
+        document.getElementById('mp-fab-icon').onclick = () => { state.music.collapsed = false; saveState(false); updateMusicUI(); };
+        const onVol = (v) => { state.music.vol = Number(v); applyVolumes(); saveState(false); updateMusicUI(); };
+        document.getElementById('mp-vol').oninput = (e) => onVol(e.target.value);
+        document.getElementById('sl-mvol').oninput = (e) => onVol(e.target.value);
+        document.getElementById('sl-rain').oninput = (e) => { state.music.rain = Number(e.target.value); setupAmbienceNodes(); applyVolumes(); saveState(false); updateMusicUI(); };
+        document.getElementById('sl-vinyl').oninput = (e) => { state.music.vinyl = Number(e.target.value); setupAmbienceNodes(); applyVolumes(); saveState(false); updateMusicUI(); };
+        document.getElementById('chk-duck').onchange = (e) => { state.music.duck = e.target.checked; saveState(false); };
+        document.getElementById('sel-loop').onchange = (e) => { state.music.loop = e.target.value; saveState(false); };
+        document.getElementById('sel-timer').onchange = (e) => {
+          const mins = Number(e.target.value);
+          if (studyTimerId) { clearInterval(studyTimerId); studyTimerId = null; }
+          const pill = document.getElementById('mp-timer-pill');
+          const st = document.getElementById('timer-status');
+          if (!mins) { pill.style.display = 'none'; st.textContent = ''; return; }
+          studyTimerEnd = Date.now() + mins * 60000;
+          pill.style.display = 'inline-flex';
+          studyTimerId = setInterval(() => {
+            const left = Math.max(0, Math.round((studyTimerEnd - Date.now()) / 1000));
+            const mm = Math.floor(left / 60), ss = String(left % 60).padStart(2, '0');
+            pill.textContent = `⏳ ${mm}:${ss}`;
+            st.textContent = `Tự tắt nhạc sau ${mm}:${ss}`;
+            if (left <= 0) { clearInterval(studyTimerId); studyTimerId = null; pauseMusic(); pill.style.display = 'none'; st.textContent = 'Đã hết giờ hẹn học tập!'; toast('Hết giờ hẹn tắt nhạc!', 'ok'); }
+          }, 1000);
+        };
+        document.getElementById('audio-file-input').onchange = async (e) => {
+          const files = [...e.target.files];
+          for (const f of files) {
+            const item = { id: 'u-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), name: f.name.replace(/\.[^/.]+$/, ''), type: 'user', blob: f };
+            userTracks.push(item);
+            await idbPut('tracks', item);
+          }
+          updateMusicUI();
+          toast(`Đã thêm ${files.length} bài nhạc cá nhân!`, 'ok');
+        };
+      }
+
+      /* PLACEMENT MODAL */
+      function openPlacementModal() {
+        let i = 0, score = 0;
+        const mb = document.getElementById('modal-backdrop');
+        const box = document.getElementById('modal-box');
+        const renderQ = () => {
+          if (i >= PLACEMENT.length) {
+            const rec = score >= 4 ? 'reading' : score >= 2 ? 'vocab' : 'pinyin';
+            const label = rec === 'reading' ? 'HSK 2 (Đọc hội thoại)' : rec === 'vocab' ? 'HSK 1 (Từ vựng & SRS)' : 'Giai đoạn 0 (Pinyin & Thanh điệu)';
+            addXP(15, 'Kiểm tra đầu vào');
+            box.innerHTML = `<div style="text-align:center"><h3>Kết quả: ${score}/${PLACEMENT.length}</h3><p>Gợi ý bắt đầu tại: <strong style="color:var(--primary)">${label}</strong></p><button class="btn btn-primary" id="pm-go">Vào học ngay</button> <button class="btn" id="pm-close">Đóng</button></div>`;
+            document.getElementById('pm-go').onclick = () => { mb.classList.remove('open'); switchTab(rec); };
+            document.getElementById('pm-close').onclick = () => mb.classList.remove('open');
+            return;
+          }
+          const q = PLACEMENT[i];
+          box.innerHTML = `<div style="font-size:12px;color:var(--muted)">Câu ${i + 1}/${PLACEMENT.length}</div><h3 style="margin:8px 0">${q.q}</h3><div style="display:flex;flex-direction:column;gap:8px">${q.opts.map((o, oi) => `<button class="btn" data-pm="${oi}">${o}</button>`).join('')}</div>`;
+          box.querySelectorAll('[data-pm]').forEach(b => b.onclick = () => { if (Number(b.dataset.pm) === q.ans) score++; i++; renderQ(); });
+        };
+        mb.classList.add('open');
+        mb.onclick = (e) => { if (e.target === mb) mb.classList.remove('open'); };
+        renderQ();
+      }
+
+      /* ==================== 9. INIT APP ==================== */
+      async function init() {
+        try {
+          bindEvents();
+          applyWallpaper();
+          updateStatsUI();
+          renderHome();
+
+          // Load user MP3 tracks from IndexedDB
+          const savedTracks = await idbGetAll('tracks');
+          if (savedTracks && savedTracks.length) userTracks = savedTracks;
+          updateMusicUI();
+
+          // Show Return Banner if user previously visited a non-home tab
+          if (state.resume.tab && state.resume.tab !== 'home') {
+            document.getElementById('return-banner-text').textContent = getResumeSummary().title;
+            document.getElementById('return-banner').classList.add('show');
+          }
+
+          // Auto-Snapshot every 90s if state changed
+          setInterval(() => { if (dirtyForSnap) createSnapshot('Tự động lưu định kỳ'); }, 90000);
+          saveState(true);
+        } catch (err) {
+          console.error('Lỗi khởi tạo Hán Lạc v2.0:', err);
+        }
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+      else init();
+    })();
+  </script>
+</body>
+</html>
